@@ -1,0 +1,2245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Qura Andazi — DropCheck • Prime Good</title>
+  <style>
+    :root {
+      --bg: #080d1a;
+      --surface: rgba(17, 25, 45, 0.92);
+      --surface-2: rgba(27, 39, 68, 0.95);
+      --line: rgba(96, 165, 250, 0.24);
+      --ink: #f1f5f9;
+      --sub: #a5b4fc;
+      --ok: #16a34a;
+      --ok-bg: rgba(34, 197, 94, 0.16);
+      --wait: #d97706;
+      --wait-bg: rgba(251, 191, 36, 0.16);
+      --danger: #dc2626;
+      --accent: #2563eb;
+      --gold: #eab308;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      overflow-x: hidden;
+      background: linear-gradient(145deg, #091124 0%, #111836 48%, #0b1628 100%);
+      color: var(--ink);
+      line-height: 1.55;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.28;
+    }
+
+    .orb-1 {
+      width: 280px;
+      height: 280px;
+      background: #3b82f6;
+      top: -60px;
+      left: -60px;
+      animation: driftOrb1 11s ease-in-out infinite;
+    }
+
+    .orb-2 {
+      width: 260px;
+      height: 260px;
+      background: #10b981;
+      top: 34%;
+      right: -70px;
+      animation: driftOrb2 13s ease-in-out infinite;
+    }
+
+    .orb-3 {
+      width: 300px;
+      height: 300px;
+      background: #a855f7;
+      bottom: 50px;
+      left: 18%;
+      animation: driftOrb3 14s ease-in-out infinite;
+    }
+
+    .spark {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #7dd3fc;
+      box-shadow: 0 0 12px #7dd3fc;
+      opacity: 0.65;
+    }
+
+    .spark.s1 { top: 18%; left: 15%; animation: floatSpark 5.5s ease-in-out infinite; }
+    .spark.s2 { top: 28%; right: 20%; background: #86efac; box-shadow: 0 0 12px #86efac; animation: floatSpark 6.8s ease-in-out infinite 1s; }
+    .spark.s3 { top: 62%; left: 10%; background: #fde047; box-shadow: 0 0 12px #fde047; animation: floatSpark 6.2s ease-in-out infinite 2s; }
+    .spark.s4 { top: 72%; right: 14%; background: #f472b6; box-shadow: 0 0 12px #f472b6; animation: floatSpark 7.4s ease-in-out infinite 1.5s; }
+
+    @keyframes driftOrb1 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(45px, 35px) scale(1.14); }
+    }
+
+    @keyframes driftOrb2 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-45px, -30px) scale(1.16); }
+    }
+
+    @keyframes driftOrb3 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(35px, -35px) scale(0.95); }
+    }
+
+    @keyframes floatSpark {
+      0%, 100% { transform: translateY(0px) scale(1); opacity: 0.45; }
+      50% { transform: translateY(-18px) scale(1.35); opacity: 0.95; }
+    }
+
+    #splashOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: radial-gradient(circle at 20% 25%, rgba(37, 99, 235, 0.3), transparent 45%),
+                  radial-gradient(circle at 80% 30%, rgba(22, 163, 74, 0.28), transparent 45%),
+                  radial-gradient(circle at 50% 80%, rgba(168, 85, 247, 0.28), transparent 50%),
+                  #091022;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 20px;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+
+    #splashOverlay.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .color-orb-stage {
+      position: relative;
+      width: 150px;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .color-arc {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(#3b82f6, #22c55e, #facc15, #ef4444, #a855f7, #06b6d4, #3b82f6);
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px));
+      animation: spinMerge 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .color-core {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.38), rgba(22, 163, 74, 0.38), rgba(234, 179, 8, 0.38));
+      filter: blur(2px);
+    }
+
+    .splash-brand {
+      font-size: 32px;
+      font-weight: 900;
+      background: linear-gradient(90deg, #60a5fa, #4ade80, #facc15, #c084fc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-align: center;
+    }
+
+    .splash-sub {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-top: 4px;
+      text-align: center;
+    }
+
+    @keyframes spinMerge {
+      0% { transform: rotate(0deg) scale(1.2); opacity: 0.4; }
+      100% { transform: rotate(540deg) scale(0.95); opacity: 0.95; }
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 12px 100px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, rgba(22, 33, 62, 0.92), rgba(13, 20, 40, 0.95));
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 10px 26px rgba(2, 6, 23, 0.45);
+    }
+
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .card-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .card-note {
+      font-size: 12px;
+      color: var(--sub);
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .user-chip {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #86efac;
+      background: rgba(22, 163, 74, 0.16);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .qura-hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #fef08a;
+      background: linear-gradient(135deg, rgba(234, 179, 8, 0.24), rgba(37, 99, 235, 0.26));
+      border: 1px solid rgba(250, 204, 21, 0.65);
+      border-radius: 999px;
+      padding: 4px 13px;
+      margin-bottom: 6px;
+    }
+
+    .brand-name {
+      font-size: 22px;
+      font-weight: 900;
+      background: linear-gradient(90deg, #ffffff, #93c5fd, #86efac);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .brand-meta {
+      font-size: 12.5px;
+      color: var(--sub);
+      margin-top: 3px;
+      display: none;
+    }
+
+    .auth-gate-wrap {
+      max-width: 480px;
+      width: 100%;
+      margin: 10px auto;
+    }
+
+    .auth-switch-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .auth-mode-btn {
+      padding: 10px;
+      border-radius: 10px;
+      font-weight: 800;
+    }
+
+    .auth-mode-btn.active {
+      background: linear-gradient(135deg, #3b82f6, #6366f1);
+      border-color: #93c5fd;
+      color: #ffffff;
+    }
+
+    .view-page {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .view-page.active {
+      display: flex;
+    }
+
+    .bottom-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 900;
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+      border-radius: 14px 14px 0 0;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.98), rgba(8, 12, 24, 1));
+      border-top: 1px solid rgba(96, 165, 250, 0.45);
+      backdrop-filter: blur(14px);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.55);
+    }
+
+    .bottom-dock-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .dock-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 7px 2px;
+      border-radius: 9px;
+      background-color: transparent;
+      border: 1px solid transparent;
+      color: #94a3b8;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .dock-btn.active {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.28), rgba(168, 85, 247, 0.24));
+      border-color: rgba(125, 211, 252, 0.6);
+      color: #7dd3fc;
+    }
+
+    @media (max-width: 540px) {
+      .wrap {
+        padding-bottom: 92px;
+      }
+
+      .bottom-dock-inner {
+        gap: 3px;
+      }
+
+      .dock-btn {
+        padding: 7px 1px;
+        font-size: 10px;
+        letter-spacing: -0.2px;
+      }
+    }
+
+    .stacked-links {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      max-width: 340px;
+    }
+
+    .stack-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 12px 15px;
+      border-radius: 10px;
+      color: #ffffff;
+    }
+
+    .link-wa {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      border: 1px solid #4ade80;
+    }
+
+    .link-yt {
+      background: linear-gradient(135deg, #dc2626, #991b1b);
+      border: 1px solid #f87171;
+    }
+
+    .stacked-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 440px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background-color: rgba(8, 13, 25, 0.85);
+      color: var(--ink);
+      font-size: 13.5px;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #60a5fa;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.24);
+    }
+
+    input[type="file"] {
+      padding: 8px 10px;
+      font-size: 12.5px;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: linear-gradient(135deg, rgba(35, 49, 82, 0.95), rgba(22, 32, 56, 0.95));
+      color: var(--ink);
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #3b82f6, #6366f1);
+      border-color: #93c5fd;
+      color: #ffffff;
+    }
+
+    .btn-claim {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      border-color: #4ade80;
+      color: #ffffff;
+      padding: 7px 12px;
+      font-size: 12px;
+    }
+
+    .btn-reject {
+      background: linear-gradient(135deg, #dc2626, #991b1b);
+      border-color: #f87171;
+      color: #ffffff;
+      padding: 7px 12px;
+      font-size: 12px;
+    }
+
+    .metrics-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 680px) {
+      .metrics-3 { grid-template-columns: 1fr; }
+    }
+
+    .metric-box {
+      background: linear-gradient(155deg, rgba(25, 38, 70, 0.92), rgba(14, 21, 40, 0.94));
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      animation: gentleFloat 4s ease-in-out infinite;
+    }
+
+    .metric-label { font-size: 12px; color: var(--sub); font-weight: 600; }
+    .metric-val { font-size: 22px; font-weight: 900; margin-top: 2px; color: #ffffff; }
+    .metric-hint { font-size: 11.5px; color: var(--sub); margin-top: 2px; }
+
+    .payment-box {
+      background: linear-gradient(145deg, rgba(12, 20, 38, 0.95), rgba(20, 34, 62, 0.92));
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      border-radius: 13px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .till-line {
+      font-size: 20px;
+      font-weight: 900;
+      color: #4ade80;
+    }
+
+    .fields-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 580px) {
+      .fields-grid { grid-template-columns: 1fr; }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field.full-span {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .feedback {
+      font-size: 12.5px;
+      margin-top: 10px;
+      min-height: 18px;
+      font-weight: 600;
+    }
+
+    .fb-ok { color: #4ade80; }
+    .fb-wait { color: #fbbf24; }
+    .fb-err { color: #f87171; }
+
+    .approved-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .token-pass-item {
+      background: linear-gradient(155deg, rgba(34, 197, 94, 0.2), rgba(15, 23, 42, 0.96));
+      border: 1px solid rgba(74, 222, 128, 0.55);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .token-pass-item.pending-pass {
+      background: linear-gradient(155deg, rgba(251, 191, 36, 0.18), rgba(15, 23, 42, 0.96));
+      border-color: rgba(251, 191, 36, 0.55);
+    }
+
+    .pass-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pass-token-code { font-size: 17px; font-weight: 900; color: #4ade80; }
+    .pending-pass .pass-token-code { color: #fbbf24; }
+
+    .badge-approved {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: var(--ok-bg);
+      color: #4ade80;
+      border: 1px solid rgba(74, 222, 128, 0.45);
+    }
+
+    .badge-pending {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: var(--wait-bg);
+      color: #fbbf24;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+    }
+
+    .pass-detail-lines { font-size: 12.5px; color: #e2e8f0; line-height: 1.45; }
+
+    .winners-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .winners-grid { grid-template-columns: 1fr; }
+    }
+
+    .winner-rank-card {
+      background: linear-gradient(145deg, rgba(16, 24, 45, 0.92), rgba(10, 15, 29, 0.95));
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .rank-title { font-size: 13.5px; font-weight: 800; color: #ffffff; }
+    .rank-prize { font-size: 12.5px; color: #facc15; font-weight: 800; margin-top: 2px; }
+
+    .rank-status {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #94a3b8;
+      padding: 4px 10px;
+      border-radius: 7px;
+      background-color: rgba(30, 41, 59, 0.85);
+      border: 1px solid var(--line);
+      text-align: right;
+    }
+
+    .rank-status.won {
+      color: #4ade80;
+      background-color: var(--ok-bg);
+      border-color: rgba(74, 222, 128, 0.5);
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 5px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding: 8px;
+      background-color: rgba(8, 12, 24, 0.9);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    @media (max-width: 540px) {
+      .board { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+
+    .slot {
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      padding: 6px 3px;
+      border-radius: 6px;
+      background-color: rgba(20, 30, 52, 0.85);
+      color: #64748b;
+      border: 1px solid rgba(51, 65, 85, 0.6);
+    }
+
+    .slot.approved {
+      background-color: var(--ok-bg);
+      color: #4ade80;
+      border-color: rgba(34, 197, 94, 0.7);
+    }
+
+    .milestone-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .milestone-grid { grid-template-columns: 1fr; }
+    }
+
+    .milestone-card {
+      background: linear-gradient(150deg, rgba(20, 31, 58, 0.94), rgba(11, 17, 34, 0.96));
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .info-block {
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .info-block:last-of-type {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .info-block h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #facc15;
+      margin-bottom: 10px;
+    }
+
+    .info-block ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13.5px;
+      color: #cbd5e1;
+    }
+
+    .info-block li strong { color: #ffffff; }
+    .muted-empty { font-size: 12.5px; color: var(--sub); }
+
+    .goodluck-box {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(250, 204, 21, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .goodluck-btn {
+      background: transparent;
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      color: #fde047;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+
+    .admin-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      background: rgba(2, 6, 23, 0.85);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .admin-modal.open {
+      display: flex;
+    }
+
+    .admin-dialog {
+      width: 100%;
+      max-width: 820px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: linear-gradient(160deg, rgba(22, 33, 62, 0.98), rgba(10, 16, 32, 0.99));
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    }
+
+    .admin-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .admin-tab-btn.active {
+      background: linear-gradient(135deg, #3b82f6, #6366f1);
+      border-color: #93c5fd;
+      color: #ffffff;
+    }
+
+    .admin-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .admin-item {
+      background: rgba(11, 18, 36, 0.92);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .wheel-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 0;
+    }
+
+    .wheel-pointer {
+      width: 0;
+      height: 0;
+      border-left: 12px solid transparent;
+      border-right: 12px solid transparent;
+      border-top: 20px solid #facc15;
+      margin-bottom: -6px;
+      z-index: 2;
+    }
+
+    .wheel-disc {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: conic-gradient(#2563eb, #16a34a, #eab308, #dc2626, #9333ea, #06b6d4, #2563eb);
+      border: 5px solid rgba(250, 204, 21, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 2.8s cubic-bezier(0.17, 0.67, 0.16, 0.99);
+      box-shadow: 0 0 24px rgba(59, 130, 246, 0.35);
+    }
+
+    .wheel-hub {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #0b1326;
+      border: 2px solid #93c5fd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+      color: #fde047;
+    }
+
+    .danger-zone {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(248, 113, 113, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="spark s1"></div>
+    <div class="spark s2"></div>
+    <div class="spark s3"></div>
+    <div class="spark s4"></div>
+  </div>
+
+  <div id="splashOverlay" aria-hidden="true">
+    <div class="color-orb-stage">
+      <div class="color-arc"></div>
+      <div class="color-core"></div>
+    </div>
+    <div class="splash-brand">DropCheck</div>
+    <div class="splash-sub">Prime Good • JazzCash Till 985083299</div>
+  </div>
+
+  <div class="wrap">
+    <header class="card">
+      <div class="topbar">
+        <div>
+          <div class="qura-hero-pill">Qura Andazi</div>
+          <div class="brand-name">DropCheck</div>
+          <div id="headerMetaLine" class="brand-meta">
+            Prime Good / Ahmad Shop • JazzCash Till ID: <strong>985083299</strong> • Fixed Rs. 10 / Token • Verification Daily After <strong>4:30 PM</strong>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div id="activeUserChip" class="user-chip" style="display:none;"></div>
+          <button id="refreshSyncBtn" type="button">Sync Data</button>
+          <button id="logoutUserBtn" type="button" style="display:none;">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <section id="authGateSection" class="auth-gate-wrap">
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title">Account Access</div>
+          <div class="card-note">Sign Up or Login with Username &amp; WhatsApp</div>
+        </div>
+
+        <div class="auth-switch-row">
+          <button id="modeSignupBtn" class="auth-mode-btn active" type="button">Sign Up</button>
+          <button id="modeLoginBtn" class="auth-mode-btn" type="button">Login</button>
+        </div>
+
+        <form id="signupForm">
+          <div class="stacked-box" style="max-width:100%;">
+            <div class="field">
+              <label for="suUsername">Username</label>
+              <input id="suUsername" type="text" placeholder="Choose your username" required />
+            </div>
+            <div class="field">
+              <label for="suWa">WhatsApp Number</label>
+              <input id="suWa" type="tel" placeholder="03XX-XXXXXXX" required />
+            </div>
+            <div class="field">
+              <label for="suRefCode">Referral Code (Optional)</label>
+              <input id="suRefCode" type="text" placeholder="Enter referral code if invited" />
+            </div>
+            <button id="signupSubmitBtn" class="btn-primary" type="submit">Sign Up</button>
+          </div>
+          <div id="signupFeedback" class="feedback"></div>
+        </form>
+
+        <form id="loginForm" style="display:none;">
+          <div class="stacked-box" style="max-width:100%;">
+            <div class="field">
+              <label for="liUsername">Username</label>
+              <input id="liUsername" type="text" placeholder="Enter your username" required />
+            </div>
+            <div class="field">
+              <label for="liWa">WhatsApp Number</label>
+              <input id="liWa" type="tel" placeholder="Enter your WhatsApp number" required />
+            </div>
+            <button id="loginSubmitBtn" class="btn-primary" type="submit">Login</button>
+          </div>
+          <div id="loginFeedback" class="feedback"></div>
+        </form>
+      </div>
+    </section>
+
+    <div id="appShell" style="display:none; flex-direction:column; gap:14px;">
+      <!-- Page 1: Cards & Official Channels -->
+      <main id="page1" class="view-page active">
+        <section class="card">
+          <div class="card-top">
+            <div class="card-title">My Token Card &amp; Status</div>
+            <div class="card-note">Card appears after approval; Pending shows while under review</div>
+          </div>
+
+          <div class="stacked-box">
+            <input id="lookupWaInput" type="tel" placeholder="Enter WhatsApp Number (03XX-XXXXXXX)" />
+            <button id="checkStatusBtn" class="btn-primary" type="button">Check My Card</button>
+          </div>
+
+          <div id="myCardsContainer" class="approved-cards-grid">
+            <div class="muted-empty">Enter your WhatsApp number and tap Check My Card to view your status.</div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-top">
+            <div class="card-title">Official Channels</div>
+            <div class="card-note">Follow our channels for live announcements</div>
+          </div>
+
+          <div class="stacked-links">
+            <a class="stack-btn link-wa" href="https://whatsapp.com/channel/0029Vb8w3hc30LKHyvG1Qo3H" target="_blank" rel="noopener noreferrer">
+              WhatsApp Channel
+            </a>
+            <a class="stack-btn link-yt" href="https://www.youtube.com/@dropcheck-3r" target="_blank" rel="noopener noreferrer">
+              YouTube Channel
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <!-- Page 2: Invest & 100-Slot Board -->
+      <section id="page2" class="view-page">
+        <div class="metrics-3">
+          <div class="metric-box">
+            <div class="metric-label">Total Round Tokens</div>
+            <div class="metric-val">100 Tokens</div>
+            <div class="metric-hint">100 total slots per round (DC001 – DC100)</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Invested / Approved</div>
+            <div id="p2ApprovedCount" class="metric-val" style="color:#4ade80;">0</div>
+            <div class="metric-hint">Confirmed slots</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Remaining Tokens</div>
+            <div id="p2RemainingCount" class="metric-val" style="color:#facc15;">100</div>
+            <div class="metric-hint">Open slots left</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <div class="card-title">Buy Tokens &amp; Submit Payment</div>
+            <div class="card-note">Fixed Rs. 10 / Token • Verification Daily After 4:30 PM</div>
+          </div>
+
+          <div class="payment-box">
+            <div style="font-size:13px; color:#cbd5e1;"><strong>Merchant / Shop:</strong> Prime Good / Ahmad Shop</div>
+            <div class="till-line">JazzCash Till ID: 985083299</div>
+            <div style="font-size:12.5px; color:#cbd5e1;">Send exact amount (Tokens × Rs. 10) and submit payment details.</div>
+          </div>
+
+          <form id="tokenForm">
+            <div class="fields-grid">
+              <div class="field">
+                <label for="fName">Full Name</label>
+                <input id="fName" type="text" placeholder="Enter your full name" required />
+              </div>
+              <div class="field">
+                <label for="fWa">WhatsApp Number</label>
+                <input id="fWa" type="tel" placeholder="03XX-XXXXXXX" required />
+              </div>
+              <div class="field">
+                <label for="fQty">Number of Tokens</label>
+                <input id="fQty" type="number" min="1" max="100" value="1" required />
+              </div>
+              <div class="field">
+                <label for="fAmount">Total Amount (Rs.)</label>
+                <input id="fAmount" type="number" readonly value="10" />
+              </div>
+              <div class="field">
+                <label for="fTrx">JazzCash Transaction / Reference ID</label>
+                <input id="fTrx" type="text" placeholder="e.g. TRX123456789" required />
+              </div>
+              <div class="field">
+                <label for="fReceipt">Payment Receipt Screenshot</label>
+                <input id="fReceipt" type="file" accept="image/*" required />
+              </div>
+            </div>
+
+            <div style="margin-top:14px;">
+              <button id="submitBtn" class="btn-primary" type="submit">Submit Request</button>
+            </div>
+            <div id="formFeedback" class="feedback"></div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <div class="card-title">100-Slot Round Board (DC001 – DC100)</div>
+            <div class="card-note">Green = Approved Slot</div>
+          </div>
+          <div id="slotsBoard" class="board"></div>
+        </div>
+      </section>
+
+      <!-- Page 3: Winners & Rewards (Shown only after wheel is run) -->
+      <section id="page3" class="view-page">
+        <div class="card">
+          <div class="card-top">
+            <div class="card-title">Official Winners &amp; Rewards Board</div>
+            <div class="card-note">1st: Rs. 200 • 2nd: Rs. 100 • 3rd: Rs. 50 • 4th &amp; 5th: Rs. 30</div>
+          </div>
+
+          <div id="winnersGrid" class="winners-grid"></div>
+        </div>
+      </section>
+
+      <!-- Page 4: Referral -->
+      <section id="page4" class="view-page">
+        <div class="card">
+          <div class="card-top">
+            <div class="card-title">My Referral &amp; Rewards</div>
+            <div class="card-note">6 &amp; 12 Approved Referrals Milestone</div>
+          </div>
+
+          <div class="payment-box">
+            <div style="font-size:12.5px; color:#cbd5e1;">Your Referral Code:</div>
+            <div id="refMyCodeText" class="till-line">-</div>
+            <div class="fields-grid" style="margin-top:8px;">
+              <div class="field full-span">
+                <label for="refMyLinkInput">Your Referral Link</label>
+                <input id="refMyLinkInput" type="text" readonly />
+              </div>
+            </div>
+            <div style="margin-top:8px;">
+              <button id="copyRefLinkBtn" class="btn-primary" type="button">Copy Referral Link</button>
+            </div>
+            <div id="refCopyFeedback" class="feedback"></div>
+          </div>
+
+          <div class="metrics-3">
+            <div class="metric-box">
+              <div class="metric-label">Approved Referrals</div>
+              <div id="refApprovedCount" class="metric-val" style="color:#4ade80;">0</div>
+              <div class="metric-hint">Confirmed invited users</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">6 Referrals Tier</div>
+              <div id="refTier6Status" class="metric-val" style="font-size:16px; color:#facc15;">0 / 6</div>
+              <div class="metric-hint">Unlock at 6 approved referrals</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">12 Referrals Tier</div>
+              <div id="refTier12Status" class="metric-val" style="font-size:16px; color:#facc15;">0 / 12</div>
+              <div class="metric-hint">Unlock at 12 approved referrals</div>
+            </div>
+          </div>
+
+          <div class="milestone-grid">
+            <div class="milestone-card">
+              <div class="rank-title">Milestone 1: 6 Approved Referrals</div>
+              <div id="milestone6Desc" class="muted-empty">Complete 6 approved referrals to unlock claim.</div>
+              <div>
+                <button id="claimTier6Btn" class="btn-claim" type="button" disabled>Claim 6-Referral Reward</button>
+              </div>
+            </div>
+
+            <div class="milestone-card">
+              <div class="rank-title">Milestone 2: 12 Approved Referrals</div>
+              <div id="milestone12Desc" class="muted-empty">Complete 12 approved referrals to unlock claim.</div>
+              <div>
+                <button id="claimTier12Btn" class="btn-claim" type="button" disabled>Claim 12-Referral Reward</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="refClaimFeedback" class="feedback"></div>
+        </div>
+      </section>
+
+      <!-- Page 5: Detailed Rules + Good Luck Admin Trigger -->
+      <section id="page5" class="view-page">
+        <div class="card">
+          <div class="card-top">
+            <div class="card-title">Complete Rules &amp; Guidelines</div>
+            <div class="card-note">DropCheck • Prime Good / Ahmad Shop</div>
+          </div>
+
+          <div class="info-block">
+            <h3>1. Account Creation, Login &amp; Back Button Session Rules</h3>
+            <ul>
+              <li><strong>Sign Up &amp; Login Requirement:</strong> DropCheck mein participate karne aur apna card ya details dekhne ke liye har member ka apna <strong>Username</strong> aur sahi <strong>WhatsApp Number</strong> hona zaroori hai.</li>
+              <li><strong>Back / Reload / Re-Open Login Rule:</strong> Jaise hi aap browser ka <strong>Back</strong> button dabayein, page reload karein, ya dobara website open karein, session automatic clear ho jata hai aur aapko dobara apne <strong>Username</strong> aur <strong>WhatsApp Number</strong> se login karna hoga.</li>
+              <li><strong>WhatsApp Number Accuracy:</strong> Apna active aur sahi WhatsApp number darj karein taake token card lookup, verification aur updates mein koi rukawat na aaye.</li>
+              <li><strong>Single Account Discipline:</strong> Ek hi number ya ghalat details ke sath baar baar duplicate accounts banane se avoid karein taake verification process smooth rahay.</li>
+            </ul>
+          </div>
+
+          <div class="info-block">
+            <h3>2. Token Price, 100-Slot Round &amp; Payment Rules</h3>
+            <ul>
+              <li><strong>Fixed Token Price:</strong> Har token ki qeemat <strong>Rs. 10</strong> mukarrar hai. Jitne tokens aap lenge, total amount usi hisab se (<strong>Tokens × Rs. 10</strong>) banti hai.</li>
+              <li><strong>100 Slots Per Round:</strong> Har round mein kul <strong>100 slots (DC001 se DC100 tak)</strong> hote hain. Slots approval ke mutabiq confirm aur board par green highlight kiye jate hain.</li>
+              <li><strong>Official JazzCash Till Payment:</strong> Payment sirf official <strong>JazzCash Till ID: 985083299</strong> (Merchant / Shop: <strong>Prime Good / Ahmad Shop</strong>) par bhejni hogi.</li>
+              <li><strong>Transaction ID &amp; Receipt Submission:</strong> Payment bhejne ke baad apna Full Name, WhatsApp Number, Tokens quantity, JazzCash Transaction / Reference ID, aur payment receipt screenshot form mein submit karein.</li>
+              <li><strong>Pending vs Approved Card:</strong> Request submit karne ke baad jab tak review chal raha ho, status <strong>Pending</strong> show hota hai; approval ke baad aapka official Token Card / slot code show hota hai.</li>
+            </ul>
+          </div>
+
+          <div class="info-block">
+            <h3>3. Daily Verification Timing &amp; Draw / Rewards Rules</h3>
+            <ul>
+              <li><strong>Daily Verification Timing:</strong> Submitted payment requests aur receipts ki manual verification rozana <strong>4:30 PM</strong> ke baad hoti hai.</li>
+              <li><strong>Prize Structure:</strong> Har round ke rewards is tarah mukarrar hain: <strong>1st Prize: Rs. 200</strong>, <strong>2nd Prize: Rs. 100</strong>, <strong>3rd Prize: Rs. 50</strong>, <strong>4th Prize: Rs. 30</strong>, aur <strong>5th Prize: Rs. 30</strong>.</li>
+              <li><strong>Winners Announcement:</strong> Round mukammal aur verify hone ke baad draw/wheel chalaya jata hai aur winners official <strong>Winners</strong> tab par show hotay hain.</li>
+            </ul>
+          </div>
+
+          <div class="info-block">
+            <h3>4. Referral Milestones &amp; Claim Rules</h3>
+            <ul>
+              <li><strong>Referral Code &amp; Link:</strong> Aap apne <strong>Referral</strong> page se apna referral code aur link copy kar ke naye users ko invite kar sakte hain.</li>
+              <li><strong>6 &amp; 12 Approved Referrals:</strong> Referral milestones <strong>6 approved referrals</strong> aur <strong>12 approved referrals</strong> par unlock hote hain.</li>
+              <li><strong>Claim Process:</strong> Jab aapke approved referrals zaroori milestone poore kar lete hain, to aap <strong>Referral</strong> page se apna reward claim submit kar sakte hain.</li>
+            </ul>
+          </div>
+
+          <div class="info-block">
+            <h3>5. Fair Play, Security &amp; Official Channels</h3>
+            <ul>
+              <li><strong>Zero Tolerance For Fake Receipts:</strong> Kisi bhi qisam ki fake, edited, purani ya ghalat payment receipt ya transaction ID submit karne par request foran reject kar di jati hai.</li>
+              <li><strong>Official Updates Only:</strong> Naye rounds, schedules, verification updates aur winner announcements ke liye sirf official <strong>WhatsApp Channel</strong> aur <strong>YouTube Channel</strong> par bharosa karein.</li>
+              <li><strong>Manual Review Authority:</strong> Payment verification, slot allocation aur reward claims ka final review aur approval management ke rules ke mutabiq kiya jata hai.</li>
+            </ul>
+          </div>
+
+          <div class="goodluck-box">
+            <span class="muted-empty">Best of luck for the round!</span>
+            <button id="goodLuckAdminBtn" class="goodluck-btn" type="button">Good Luck</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Admin Password Modal (3 wrong attempts = 60 min lock) -->
+  <div id="adminPassModal" class="admin-modal" aria-hidden="true">
+    <div class="admin-dialog" style="max-width:420px;">
+      <div class="card-top">
+        <div class="card-title">Admin Verification</div>
+        <button id="closeAdminPassBtn" type="button">Close</button>
+      </div>
+      <form id="adminPassForm" class="stacked-box" style="max-width:100%;">
+        <div class="field">
+          <label for="adminPassInput">Enter Admin Password</label>
+          <input id="adminPassInput" type="password" placeholder="Enter password" required />
+        </div>
+        <button id="adminPassSubmitBtn" class="btn-primary" type="submit">Unlock Admin Panel</button>
+      </form>
+      <div id="adminPassFeedback" class="feedback"></div>
+    </div>
+  </div>
+
+  <!-- Admin Panel Modal (Page 1: Approvals | Page 2: Wheel & Clear All Data) -->
+  <div id="adminPanelModal" class="admin-modal" aria-hidden="true">
+    <div class="admin-dialog">
+      <div class="card-top">
+        <div class="card-title">Admin Control Panel</div>
+        <button id="closeAdminPanelBtn" type="button">Exit Admin</button>
+      </div>
+
+      <div class="admin-tabs">
+        <button id="adminTab1Btn" class="admin-tab-btn active" type="button">1. Approvals (Payments &amp; Referrals)</button>
+        <button id="adminTab2Btn" class="admin-tab-btn" type="button">2. Wheel &amp; Reset Data</button>
+      </div>
+
+      <!-- Admin Sub-Page 1: Approvals -->
+      <div id="adminSubPage1">
+        <div class="info-block">
+          <h3>Payment Requests (Approve / Reject)</h3>
+          <div id="adminPaymentList" class="admin-list">
+            <div class="muted-empty">Loading payment requests...</div>
+          </div>
+        </div>
+
+        <div class="info-block">
+          <h3>Referral Milestone Claims (Approve / Reject)</h3>
+          <div id="adminReferralList" class="admin-list">
+            <div class="muted-empty">Loading referral claims...</div>
+          </div>
+        </div>
+        <div id="adminActionFeedback" class="feedback"></div>
+      </div>
+
+      <!-- Admin Sub-Page 2: Wheel & Clear All Data -->
+      <div id="adminSubPage2" style="display:none;">
+        <div class="info-block">
+          <h3>Draw Wheel (Winners Shown Only After Running Wheel)</h3>
+          <div class="wheel-stage">
+            <div class="wheel-pointer"></div>
+            <div id="wheelDisc" class="wheel-disc">
+              <div id="wheelHubText" class="wheel-hub">SPIN</div>
+            </div>
+            <button id="spinWheelBtn" class="btn-primary" type="button">Run Wheel &amp; Pick Winners</button>
+          </div>
+          <div id="wheelRunStatus" class="feedback"></div>
+        </div>
+
+        <div class="danger-zone">
+          <h3 style="color:#f87171;">Clear All Data</h3>
+          <p class="muted-empty">Click Clear All Data and enter the reset password to wipe slots, requests, and referral claims.</p>
+          <button id="openClearAllBtn" class="btn-reject" type="button" style="max-width:220px;">Clear All Data</button>
+
+          <div id="clearAllPassBox" class="stacked-box" style="display:none; max-width:100%;">
+            <div class="field">
+              <label for="clearAllPassInput">Enter Clear All Data Password</label>
+              <input id="clearAllPassInput" type="password" placeholder="Enter clear password" />
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button id="confirmClearAllBtn" class="btn-reject" type="button">Confirm &amp; Wipe All Data</button>
+              <button id="cancelClearAllBtn" type="button">Cancel</button>
+            </div>
+          </div>
+          <div id="clearAllFeedback" class="feedback"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav id="bottomDock" class="bottom-dock" style="display:none;" aria-label="Primary Navigation">
+    <div class="bottom-dock-inner">
+      <button class="dock-btn active" type="button" data-page="page1">My Card</button>
+      <button class="dock-btn" type="button" data-page="page2">Invest</button>
+      <button class="dock-btn" type="button" data-page="page3">Winners</button>
+      <button class="dock-btn" type="button" data-page="page4">Referral</button>
+      <button class="dock-btn" type="button" data-page="page5">Rules</button>
+    </div>
+  </nav>
+
+  <script>
+    const SUPABASE_URL = "https://vwqjwnnrvqiccmsgshqq.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_nnXgzkltPTUEFTd7issSdQ_4_mldRZ1";
+    const OFFICIAL_SITE_URL = "https://ahmadweb99.github.io/dropcheck";
+    const ADMIN_PASSWORD = "powerofmoney";
+    const CLEAR_ALL_PASSWORD = "clearalldatadropcheck@2027";
+    const LOCK_DURATION_MS = 60 * 60 * 1000;
+    const TOKEN_PRICE = 10;
+    const TOTAL_SLOTS = 100;
+
+    const PRIZE_TIERS = [
+      { rank: "1st Prize", prize: "Reward: Rs. 200" },
+      { rank: "2nd Prize", prize: "Reward: Rs. 100" },
+      { rank: "3rd Prize", prize: "Reward: Rs. 50" },
+      { rank: "4th Prize", prize: "Reward: Rs. 30" },
+      { rank: "5th Prize", prize: "Reward: Rs. 30" }
+    ];
+
+    let currentUser = null;
+    let approvedSlots = [];
+    let allRequests = [];
+    let pendingRequests = [];
+    let allUsers = [];
+    let myClaims = [];
+    let allClaims = [];
+    let wheelHasRun = false;
+    let announcedWinners = [];
+    let wheelRotationDeg = 0;
+    let wrongAdminAttempts = 0;
+    let adminLockUntil = 0;
+
+    const authGateSection = document.getElementById("authGateSection");
+    const appShell = document.getElementById("appShell");
+    const bottomDock = document.getElementById("bottomDock");
+    const activeUserChip = document.getElementById("activeUserChip");
+    const logoutUserBtn = document.getElementById("logoutUserBtn");
+    const refreshSyncBtn = document.getElementById("refreshSyncBtn");
+
+    const modeSignupBtn = document.getElementById("modeSignupBtn");
+    const modeLoginBtn = document.getElementById("modeLoginBtn");
+    const signupForm = document.getElementById("signupForm");
+    const loginForm = document.getElementById("loginForm");
+    const signupFeedback = document.getElementById("signupFeedback");
+    const loginFeedback = document.getElementById("loginFeedback");
+
+    const lookupWaInput = document.getElementById("lookupWaInput");
+    const checkStatusBtn = document.getElementById("checkStatusBtn");
+    const myCardsContainer = document.getElementById("myCardsContainer");
+
+    const tokenForm = document.getElementById("tokenForm");
+    const fName = document.getElementById("fName");
+    const fWa = document.getElementById("fWa");
+    const fQty = document.getElementById("fQty");
+    const fAmount = document.getElementById("fAmount");
+    const fTrx = document.getElementById("fTrx");
+    const fReceipt = document.getElementById("fReceipt");
+    const formFeedback = document.getElementById("formFeedback");
+
+    function clearStoredSessions() {
+      try {
+        localStorage.removeItem("dropcheck_session_user");
+        sessionStorage.removeItem("dropcheck_session_user");
+      } catch (e) {}
+    }
+
+    function forceReLoginOnBackOrReload() {
+      currentUser = null;
+      clearStoredSessions();
+      applyAuthState();
+    }
+
+    clearStoredSessions();
+
+    window.addEventListener("pageshow", function (event) {
+      if (event.persisted) {
+        forceReLoginOnBackOrReload();
+      }
+    });
+
+    window.addEventListener("popstate", function () {
+      forceReLoginOnBackOrReload();
+    });
+
+    window.addEventListener("beforeunload", function () {
+      clearStoredSessions();
+    });
+
+    function applyAuthState() {
+      const metaEl = document.getElementById("headerMetaLine");
+
+      if (currentUser && currentUser.username && currentUser.wa) {
+        authGateSection.style.display = "none";
+        appShell.style.display = "flex";
+        bottomDock.style.display = "block";
+        if (metaEl) metaEl.style.display = "block";
+
+        activeUserChip.style.display = "inline-block";
+        activeUserChip.textContent = currentUser.username;
+        logoutUserBtn.style.display = "inline-block";
+
+        if (!lookupWaInput.value.trim()) {
+          lookupWaInput.value = currentUser.wa;
+        }
+        if (!fWa.value.trim()) {
+          fWa.value = currentUser.wa;
+        }
+        if (!fName.value.trim()) {
+          fName.value = currentUser.username;
+        }
+      } else {
+        currentUser = null;
+        authGateSection.style.display = "block";
+        appShell.style.display = "none";
+        bottomDock.style.display = "none";
+        if (metaEl) metaEl.style.display = "none";
+
+        activeUserChip.style.display = "none";
+        activeUserChip.textContent = "";
+        logoutUserBtn.style.display = "none";
+      }
+    }
+
+    function switchPage(pageId) {
+      if (!currentUser) {
+        applyAuthState();
+        return;
+      }
+      document.querySelectorAll(".view-page").forEach(function (sec) {
+        sec.classList.toggle("active", sec.id === pageId);
+      });
+      document.querySelectorAll(".dock-btn").forEach(function (btn) {
+        btn.classList.toggle("active", btn.dataset.page === pageId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".dock-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        switchPage(btn.dataset.page);
+      });
+    });
+
+    modeSignupBtn.addEventListener("click", function () {
+      modeSignupBtn.classList.add("active");
+      modeLoginBtn.classList.remove("active");
+      signupForm.style.display = "block";
+      loginForm.style.display = "none";
+      signupFeedback.textContent = "";
+      loginFeedback.textContent = "";
+    });
+
+    modeLoginBtn.addEventListener("click", function () {
+      modeLoginBtn.classList.add("active");
+      modeSignupBtn.classList.remove("active");
+      loginForm.style.display = "block";
+      signupForm.style.display = "none";
+      signupFeedback.textContent = "";
+      loginFeedback.textContent = "";
+    });
+
+    async function sbFetch(path, options) {
+      const headers = Object.assign(
+        {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: "Bearer " + SUPABASE_ANON_KEY,
+          "Content-Type": "application/json",
+          Prefer: "return=representation"
+        },
+        (options && options.headers) || {}
+      );
+      const res = await fetch(SUPABASE_URL + "/rest/v1/" + path, Object.assign({}, options, { headers }));
+      const text = await res.text();
+      let data = null;
+      try {
+        data = text ? JSON.parse(text) : null;
+      } catch (e) {
+        data = text;
+      }
+      if (!res.ok) {
+        throw new Error(typeof data === "object" ? JSON.stringify(data) : String(data || res.status));
+      }
+      return data;
+    }
+
+    signupForm.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const username = document.getElementById("suUsername").value.trim();
+      const wa = document.getElementById("suWa").value.trim();
+      const refCode = document.getElementById("suRefCode").value.trim();
+
+      if (!username || !wa) {
+        signupFeedback.textContent = "Please enter both Username and WhatsApp Number.";
+        signupFeedback.className = "feedback fb-err";
+        return;
+      }
+
+      signupFeedback.textContent = "Creating account...";
+      signupFeedback.className = "feedback fb-wait";
+
+      try {
+        const userId = "u_" + Date.now() + "_" + Math.random().toString(36).substring(2, 7);
+        const generatedCode = ("DC" + Math.random().toString(36).substring(2, 7)).toUpperCase();
+
+        const created = await sbFetch("dropcheck_users", {
+          method: "POST",
+          body: JSON.stringify([{
+            id: userId,
+            username: username,
+            wa: wa,
+            ref_code: generatedCode,
+            referral_code: generatedCode,
+            referred_by: refCode || null
+          }])
+        });
+
+        const userRow = Array.isArray(created) && created[0] ? created[0] : {
+          id: userId,
+          username: username,
+          wa: wa,
+          ref_code: generatedCode,
+          referral_code: generatedCode
+        };
+        currentUser = userRow;
+        signupFeedback.textContent = "Account created! Entering DropCheck...";
+        signupFeedback.className = "feedback fb-ok";
+        applyAuthState();
+        await syncAllData();
+      } catch (err) {
+        signupFeedback.textContent = "Sign up error: " + err.message;
+        signupFeedback.className = "feedback fb-err";
+      }
+    });
+
+    loginForm.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const username = document.getElementById("liUsername").value.trim();
+      const wa = document.getElementById("liWa").value.trim();
+
+      if (!username || !wa) {
+        loginFeedback.textContent = "Please enter Username and WhatsApp Number.";
+        loginFeedback.className = "feedback fb-err";
+        return;
+      }
+
+      loginFeedback.textContent = "Logging in...";
+      loginFeedback.className = "feedback fb-wait";
+
+      try {
+        const query = "dropcheck_users?username=eq." + encodeURIComponent(username) + "&wa=eq." + encodeURIComponent(wa) + "&select=*";
+        const rows = await sbFetch(query, { method: "GET" });
+
+        if (!Array.isArray(rows) || rows.length === 0) {
+          loginFeedback.textContent = "Invalid Username or WhatsApp Number.";
+          loginFeedback.className = "feedback fb-err";
+          return;
+        }
+
+        currentUser = rows[0];
+        loginFeedback.textContent = "Login successful!";
+        loginFeedback.className = "feedback fb-ok";
+        applyAuthState();
+        await syncAllData();
+      } catch (err) {
+        loginFeedback.textContent = "Login error: " + err.message;
+        loginFeedback.className = "feedback fb-err";
+      }
+    });
+
+    logoutUserBtn.addEventListener("click", function () {
+      forceReLoginOnBackOrReload();
+    });
+
+    fQty.addEventListener("input", function () {
+      const qty = Math.max(1, parseInt(fQty.value || "1", 10));
+      fAmount.value = qty * TOKEN_PRICE;
+    });
+
+    function renderBoard() {
+      const board = document.getElementById("slotsBoard");
+      const approvedSet = new Set(approvedSlots.map(function (s) { return Number(s.slot_number); }));
+      let html = "";
+      for (let i = 1; i <= TOTAL_SLOTS; i++) {
+        const code = "DC" + String(i).padStart(3, "0");
+        const isApproved = approvedSet.has(i);
+        html += '<div class="slot ' + (isApproved ? "approved" : "") + '">' + code + "</div>";
+      }
+      board.innerHTML = html;
+
+      const approvedCount = approvedSet.size;
+      const remainingCount = Math.max(0, TOTAL_SLOTS - approvedCount);
+      document.getElementById("p2ApprovedCount").textContent = String(approvedCount);
+      document.getElementById("p2RemainingCount").textContent = String(remainingCount);
+    }
+
+    function renderWinnersBoard() {
+      const grid = document.getElementById("winnersGrid");
+      if (!grid) return;
+
+      grid.innerHTML = PRIZE_TIERS.map(function (tier, idx) {
+        const winner = wheelHasRun ? announcedWinners[idx] : null;
+        const statusText = winner
+          ? (winner.code + " • " + winner.name)
+          : "Pending (After Wheel)";
+        return (
+          '<div class="winner-rank-card">' +
+            "<div>" +
+              '<div class="rank-title">' + tier.rank + "</div>" +
+              '<div class="rank-prize">' + tier.prize + "</div>" +
+            "</div>" +
+            '<div class="rank-status ' + (winner ? "won" : "") + '">' + statusText + "</div>" +
+          "</div>"
+        );
+      }).join("");
+    }
+
+    function renderMyCards(waFilter) {
+      const targetWa = (waFilter || (currentUser && currentUser.wa) || "").trim();
+      if (!targetWa) {
+        myCardsContainer.innerHTML = '<div class="muted-empty">Enter your WhatsApp number and tap Check My Card to view your status.</div>';
+        return;
+      }
+
+      const userApproved = approvedSlots.filter(function (item) {
+        return String(item.wa || "").trim() === targetWa;
+      });
+      const userPending = pendingRequests.filter(function (item) {
+        return String(item.wa || "").trim() === targetWa;
+      });
+
+      let cardsHtml = "";
+      userApproved.forEach(function (item) {
+        const slotNum = Number(item.slot_number || 0);
+        const code = slotNum ? ("DC" + String(slotNum).padStart(3, "0")) : (item.token_code || "APPROVED");
+        cardsHtml +=
+          '<div class="token-pass-item">' +
+            '<div class="pass-head-row">' +
+              '<div class="pass-token-code">' + code + "</div>" +
+              '<span class="badge-approved">Approved</span>' +
+            "</div>" +
+            '<div class="pass-detail-lines">' +
+              "<strong>Name:</strong> " + (item.full_name || "-") + "<br>" +
+              "<strong>WhatsApp:</strong> " + (item.wa || "-") +
+            "</div>" +
+          "</div>";
+      });
+
+      userPending.forEach(function (item) {
+        cardsHtml +=
+          '<div class="token-pass-item pending-pass">' +
+            '<div class="pass-head-row">' +
+              '<div class="pass-token-code">Pending Review</div>' +
+              '<span class="badge-pending">Pending</span>' +
+            "</div>" +
+            '<div class="pass-detail-lines">' +
+              "<strong>Name:</strong> " + (item.full_name || "-") + "<br>" +
+              "<strong>Tokens:</strong> " + (item.qty || 1) + " • <strong>Amount:</strong> Rs. " + (item.amount || 0) + "<br>" +
+              "<strong>Trx ID:</strong> " + (item.trx_id || "-") +
+            "</div>" +
+          "</div>";
+      });
+
+      if (!cardsHtml) {
+        cardsHtml = '<div class="muted-empty">No approved or pending tokens found for ' + targetWa + ".</div>";
+      }
+      myCardsContainer.innerHTML = cardsHtml;
+    }
+
+    function computeApprovedReferralCount() {
+      if (!currentUser) return 0;
+      const myCode = String(currentUser.ref_code || currentUser.referral_code || "").trim();
+      if (!myCode) return 0;
+
+      const approvedWaSet = new Set(
+        approvedSlots.map(function (s) { return String(s.wa || "").trim(); }).filter(Boolean)
+      );
+
+      return allUsers.filter(function (u) {
+        const inviter = String(u.referred_by || "").trim();
+        const invitedWa = String(u.wa || "").trim();
+        return inviter === myCode && invitedWa && approvedWaSet.has(invitedWa);
+      }).length;
+    }
+
+    function renderReferralSection() {
+      const count = computeApprovedReferralCount();
+      const code = (currentUser && (currentUser.ref_code || currentUser.referral_code)) || "DC-USER";
+      const link = OFFICIAL_SITE_URL + "?ref=" + encodeURIComponent(code);
+
+      const codeEl = document.getElementById("refMyCodeText");
+      const linkEl = document.getElementById("refMyLinkInput");
+      const countEl = document.getElementById("refApprovedCount");
+      const tier6El = document.getElementById("refTier6Status");
+      const tier12El = document.getElementById("refTier12Status");
+      const desc6El = document.getElementById("milestone6Desc");
+      const desc12El = document.getElementById("milestone12Desc");
+      const btn6 = document.getElementById("claimTier6Btn");
+      const btn12 = document.getElementById("claimTier12Btn");
+
+      if (codeEl) codeEl.textContent = code;
+      if (linkEl) linkEl.value = link;
+      if (countEl) countEl.textContent = String(count);
+
+      const claimed6 = myClaims.some(function (c) { return Number(c.milestone) === 6; });
+      const claimed12 = myClaims.some(function (c) { return Number(c.milestone) === 12; });
+
+      if (tier6El) {
+        tier6El.textContent = claimed6 ? "Claimed" : (count >= 6 ? "Congratulation — Ready" : (count + " / 6"));
+        tier6El.style.color = count >= 6 || claimed6 ? "#4ade80" : "#facc15";
+      }
+
+      if (tier12El) {
+        tier12El.textContent = claimed12 ? "Claimed" : (count >= 12 ? "Congratulation — Ready" : (count + " / 12"));
+        tier12El.style.color = count >= 12 || claimed12 ? "#4ade80" : "#facc15";
+      }
+
+      if (desc6El) {
+        desc6El.textContent = claimed6
+          ? "Congratulation! Your 6-referral reward claim has been recorded."
+          : (count >= 6 ? "Congratulation! You reached 6 approved referrals." : ("Progress: " + count + " of 6 approved referrals."));
+      }
+
+      if (desc12El) {
+        desc12El.textContent = claimed12
+          ? "Congratulation! Your 12-referral reward claim has been recorded."
+          : (count >= 12 ? "Congratulation! You reached 12 approved referrals." : ("Progress: " + count + " of 12 approved referrals."));
+      }
+
+      if (btn6) {
+        btn6.disabled = !(count >= 6 && !claimed6);
+        btn6.textContent = claimed6 ? "Claimed (6 Referrals)" : "Claim 6-Referral Reward";
+      }
+
+      if (btn12) {
+        btn12.disabled = !(count >= 12 && !claimed12);
+        btn12.textContent = claimed12 ? "Claimed (12 Referrals)" : "Claim 12-Referral Reward";
+      }
+    }
+
+    async function submitMilestoneClaim(milestone) {
+      const claimFb = document.getElementById("refClaimFeedback");
+      const count = computeApprovedReferralCount();
+      if (!currentUser || count < milestone) return;
+
+      if (claimFb) {
+        claimFb.textContent = "Submitting " + milestone + "-referral reward claim...";
+        claimFb.className = "feedback fb-wait";
+      }
+
+      try {
+        await sbFetch("dropcheck_referral_claims", {
+          method: "POST",
+          body: JSON.stringify([{
+            id: "clm_" + Date.now() + "_" + milestone,
+            user_id: currentUser.id || currentUser.username,
+            username: currentUser.username,
+            wa: currentUser.wa,
+            ref_code: currentUser.ref_code || currentUser.referral_code || "",
+            milestone: milestone,
+            approved_count_snapshot: count,
+            status: "pending"
+          }])
+        });
+        await syncAllData();
+        if (claimFb) {
+          claimFb.textContent = "Congratulation! Claim for " + milestone + " approved referrals submitted.";
+          claimFb.className = "feedback fb-ok";
+        }
+      } catch (err) {
+        if (claimFb) {
+          claimFb.textContent = "Claim error: " + err.message;
+          claimFb.className = "feedback fb-err";
+        }
+      }
+    }
+
+    /* Admin Gate: 3 wrong tries = 60 min lock */
+    const adminPassModal = document.getElementById("adminPassModal");
+    const adminPanelModal = document.getElementById("adminPanelModal");
+    const adminPassForm = document.getElementById("adminPassForm");
+    const adminPassInput = document.getElementById("adminPassInput");
+    const adminPassFeedback = document.getElementById("adminPassFeedback");
+
+    function getRemainingLockMinutes() {
+      const rem = adminLockUntil - Date.now();
+      return rem > 0 ? Math.ceil(rem / 60000) : 0;
+    }
+
+    function openAdminGate() {
+      const minsLeft = getRemainingLockMinutes();
+      adminPassInput.value = "";
+      if (minsLeft > 0) {
+        adminPassFeedback.textContent = "Locked for " + minsLeft + " minute(s) due to 3 wrong password attempts.";
+        adminPassFeedback.className = "feedback fb-err";
+      } else {
+        adminPassFeedback.textContent = "";
+        adminPassFeedback.className = "feedback";
+      }
+      adminPassModal.classList.add("open");
+    }
+
+    document.getElementById("goodLuckAdminBtn").addEventListener("click", openAdminGate);
+    document.getElementById("closeAdminPassBtn").addEventListener("click", function () {
+      adminPassModal.classList.remove("open");
+    });
+
+    adminPassForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const minsLeft = getRemainingLockMinutes();
+      if (minsLeft > 0) {
+        adminPassFeedback.textContent = "Locked! Try again after " + minsLeft + " minute(s).";
+        adminPassFeedback.className = "feedback fb-err";
+        return;
+      }
+
+      const entered = adminPassInput.value.trim();
+      if (entered === ADMIN_PASSWORD) {
+        wrongAdminAttempts = 0;
+        adminLockUntil = 0;
+        adminPassModal.classList.remove("open");
+        adminPanelModal.classList.add("open");
+        renderAdminApprovals();
+      } else {
+        wrongAdminAttempts += 1;
+        if (wrongAdminAttempts >= 3) {
+          adminLockUntil = Date.now() + LOCK_DURATION_MS;
+          wrongAdminAttempts = 0;
+          adminPassFeedback.textContent = "3 wrong attempts! Locked for 60 minutes.";
+        } else {
+          const leftTries = 3 - wrongAdminAttempts;
+          adminPassFeedback.textContent = "Wrong password! " + leftTries + " attempt(s) left before 60-minute lock.";
+        }
+        adminPassFeedback.className = "feedback fb-err";
+      }
+    });
+
+    document.getElementById("closeAdminPanelBtn").addEventListener("click", function () {
+      adminPanelModal.classList.remove("open");
+      document.getElementById("clearAllPassBox").style.display = "none";
+      document.getElementById("clearAllPassInput").value = "";
+      document.getElementById("clearAllFeedback").textContent = "";
+    });
+
+    document.getElementById("adminTab1Btn").addEventListener("click", function () {
+      document.getElementById("adminTab1Btn").classList.add("active");
+      document.getElementById("adminTab2Btn").classList.remove("active");
+      document.getElementById("adminSubPage1").style.display = "block";
+      document.getElementById("adminSubPage2").style.display = "none";
+      renderAdminApprovals();
+    });
+
+    document.getElementById("adminTab2Btn").addEventListener("click", function () {
+      document.getElementById("adminTab2Btn").classList.add("active");
+      document.getElementById("adminTab1Btn").classList.remove("active");
+      document.getElementById("adminSubPage2").style.display = "block";
+      document.getElementById("adminSubPage1").style.display = "none";
+    });
+
+    function getNextAvailableSlot() {
+      const used = new Set(approvedSlots.map(function (s) { return Number(s.slot_number); }));
+      for (let i = 1; i <= TOTAL_SLOTS; i++) {
+        if (!used.has(i)) return i;
+      }
+      return null;
+    }
+
+    async function handlePaymentDecision(reqId, decision) {
+      const fb = document.getElementById("adminActionFeedback");
+      const target = allRequests.find(function (r) { return String(r.id) === String(reqId); });
+      if (!target) return;
+
+      if (fb) {
+        fb.textContent = "Updating payment request...";
+        fb.className = "feedback fb-wait";
+      }
+
+      try {
+        if (decision === "approve") {
+          const qty = Math.max(1, parseInt(target.qty || "1", 10));
+          for (let q = 0; q < qty; q++) {
+            const slotNum = getNextAvailableSlot();
+            if (!slotNum) {
+              throw new Error("All 100 slots (DC001-DC100) are already filled.");
+            }
+            const code = "DC" + String(slotNum).padStart(3, "0");
+            await sbFetch("dropcheck_slots", {
+              method: "POST",
+              body: JSON.stringify([{
+                slot_number: slotNum,
+                token_code: code,
+                full_name: target.full_name,
+                wa: target.wa,
+                trx_id: target.trx_id || "",
+                amount: TOKEN_PRICE
+              }])
+            });
+            approvedSlots.push({
+              slot_number: slotNum,
+              token_code: code,
+              full_name: target.full_name,
+              wa: target.wa
+            });
+          }
+        }
+
+        await sbFetch("dropcheck_requests?id=eq." + encodeURIComponent(reqId), {
+          method: "PATCH",
+          body: JSON.stringify({ status: decision === "approve" ? "approved" : "rejected" })
+        });
+
+        await syncAllData();
+        if (fb) {
+          fb.textContent = "Payment request marked as " + (decision === "approve" ? "Approved" : "Rejected") + ".";
+          fb.className = "feedback fb-ok";
+        }
+      } catch (err) {
+        if (fb) {
+          fb.textContent = "Error: " + err.message;
+          fb.className = "feedback fb-err";
+        }
+      }
+    }
+
+    async function handleReferralDecision(claimId, decision) {
+      const fb = document.getElementById("adminActionFeedback");
+      if (fb) {
+        fb.textContent = "Updating referral claim...";
+        fb.className = "feedback fb-wait";
+      }
+
+      try {
+        await sbFetch("dropcheck_referral_claims?id=eq." + encodeURIComponent(claimId), {
+          method: "PATCH",
+          body: JSON.stringify({ status: decision === "approve" ? "approved" : "rejected" })
+        });
+        await syncAllData();
+        if (fb) {
+          fb.textContent = "Referral claim marked as " + (decision === "approve" ? "Approved" : "Rejected") + ".";
+          fb.className = "feedback fb-ok";
+        }
+      } catch (err) {
+        if (fb) {
+          fb.textContent = "Error: " + err.message;
+          fb.className = "feedback fb-err";
+        }
+      }
+    }
+
+    function renderAdminApprovals() {
+      const payList = document.getElementById("adminPaymentList");
+      const refList = document.getElementById("adminReferralList");
+
+      const pendingPay = allRequests.filter(function (r) {
+        return String(r.status || "pending").toLowerCase() === "pending";
+      });
+
+      if (!pendingPay.length) {
+        payList.innerHTML = '<div class="muted-empty">No pending payment requests right now.</div>';
+      } else {
+        payList.innerHTML = pendingPay.map(function (r) {
+          return (
+            '<div class="admin-item">' +
+              '<div class="pass-detail-lines">' +
+                "<strong>" + (r.full_name || "-") + "</strong> (" + (r.wa || "-") + ")<br>" +
+                "Tokens: <strong>" + (r.qty || 1) + "</strong> • Amount: <strong>Rs. " + (r.amount || 0) + "</strong> • Trx: <strong>" + (r.trx_id || "-") + "</strong>" +
+              "</div>" +
+              '<div style="display:flex; gap:8px;">' +
+                '<button class="btn-claim" type="button" data-pay-approve="' + r.id + '">Approve</button>' +
+                '<button class="btn-reject" type="button" data-pay-reject="' + r.id + '">Reject</button>' +
+              "</div>" +
+            "</div>"
+          );
+        }).join("");
+      }
+
+      const pendingClm = allClaims.filter(function (c) {
+        return String(c.status || "pending").toLowerCase() === "pending";
+      });
+
+      if (!pendingClm.length) {
+        refList.innerHTML = '<div class="muted-empty">No pending referral claims right now.</div>';
+      } else {
+        refList.innerHTML = pendingClm.map(function (c) {
+          return (
+            '<div class="admin-item">' +
+              '<div class="pass-detail-lines">' +
+                "<strong>" + (c.username || "-") + "</strong> (" + (c.wa || "-") + ")<br>" +
+                "Milestone: <strong>" + (c.milestone || "-") + " Referrals</strong> • Approved Snapshot: <strong>" + (c.approved_count_snapshot || 0) + "</strong>" +
+              "</div>" +
+              '<div style="display:flex; gap:8px;">' +
+                '<button class="btn-claim" type="button" data-ref-approve="' + c.id + '">Approve</button>' +
+                '<button class="btn-reject" type="button" data-ref-reject="' + c.id + '">Reject</button>' +
+              "</div>" +
+            "</div>"
+          );
+        }).join("");
+      }
+    }
+
+    /* Wheel Spin Logic (Winners only appear when wheel runs) */
+    document.getElementById("spinWheelBtn").addEventListener("click", function () {
+      const statusEl = document.getElementById("wheelRunStatus");
+      const discEl = document.getElementById("wheelDisc");
+      const hubEl = document.getElementById("wheelHubText");
+      const spinBtn = document.getElementById("spinWheelBtn");
+
+      if (!approvedSlots.length) {
+        statusEl.textContent = "No approved slots available to draw winners.";
+        statusEl.className = "feedback fb-err";
+        return;
+      }
+
+      spinBtn.disabled = true;
+      statusEl.textContent = "Wheel spinning...";
+      statusEl.className = "feedback fb-wait";
+
+      wheelRotationDeg += 1440 + Math.floor(Math.random() * 360);
+      if (discEl) discEl.style.transform = "rotate(" + wheelRotationDeg + "deg)";
+      if (hubEl) hubEl.textContent = "...";
+
+      setTimeout(function () {
+        const pool = approvedSlots.slice();
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = pool[i];
+          pool[i] = pool[j];
+          pool[j] = temp;
+        }
+
+        announcedWinners = PRIZE_TIERS.map(function (tier, idx) {
+          const picked = pool[idx];
+          if (!picked) return null;
+          const slotNum = Number(picked.slot_number || 0);
+          const code = slotNum ? ("DC" + String(slotNum).padStart(3, "0")) : (picked.token_code || "SLOT");
+          return {
+            rank: tier.rank,
+            code: code,
+            name: picked.full_name || "Winner"
+          };
+        });
+
+        wheelHasRun = true;
+        renderWinnersBoard();
+        if (hubEl) hubEl.textContent = "DONE";
+        spinBtn.disabled = false;
+        statusEl.textContent = "Wheel completed! Winners are now visible on the Winners page.";
+        statusEl.className = "feedback fb-ok";
+      }, 2900);
+    });
+
+    /* Clear All Data with Password */
+    document.getElementById("openClearAllBtn").addEventListener("click", function () {
+      document.getElementById("clearAllPassBox").style.display = "flex";
+      document.getElementById("clearAllPassInput").value = "";
+      document.getElementById("clearAllFeedback").textContent = "";
+    });
+
+    document.getElementById("cancelClearAllBtn").addEventListener("click", function () {
+      document.getElementById("clearAllPassBox").style.display = "none";
+      document.getElementById("clearAllPassInput").value = "";
+      document.getElementById("clearAllFeedback").textContent = "";
+    });
+
+    document.getElementById("confirmClearAllBtn").addEventListener("click", async function () {
+      const passInput = document.getElementById("clearAllPassInput");
+      const fb = document.getElementById("clearAllFeedback");
+      const entered = passInput.value.trim();
+
+      if (entered !== CLEAR_ALL_PASSWORD) {
+        fb.textContent = "Incorrect Clear All Data password! Nothing was deleted.";
+        fb.className = "feedback fb-err";
+        return;
+      }
+
+      fb.textContent = "Clearing all slots, requests, and referral claims...";
+      fb.className = "feedback fb-wait";
+
+      try {
+        await Promise.all([
+          sbFetch("dropcheck_slots?slot_number=gte.0", { method: "DELETE" }),
+          sbFetch("dropcheck_requests?id=gt.0", { method: "DELETE" }),
+          sbFetch("dropcheck_referral_claims?id=neq.", { method: "DELETE" })
+        ]);
+        wheelHasRun = false;
+        announcedWinners = [];
+        passInput.value = "";
+        document.getElementById("clearAllPassBox").style.display = "none";
+        await syncAllData();
+        fb.textContent = "All slots, requests, and referral claims have been cleared.";
+        fb.className = "feedback fb-ok";
+      } catch (err) {
+        fb.textContent = "Clear error: " + err.message;
+        fb.className = "feedback fb-err";
+      }
+    });
+
+    document.addEventListener("click", function (e) {
+      const target = e.target;
+      if (!target) return;
+
+      if (target.id === "copyRefLinkBtn") {
+        const linkEl = document.getElementById("refMyLinkInput");
+        const fbEl = document.getElementById("refCopyFeedback");
+        if (linkEl && linkEl.value && navigator.clipboard) {
+          navigator.clipboard.writeText(linkEl.value).then(function () {
+            if (fbEl) {
+              fbEl.textContent = "Referral link copied!";
+              fbEl.className = "feedback fb-ok";
+            }
+          }).catch(function () {
+            if (fbEl) {
+              fbEl.textContent = "Copy manually from the box above.";
+              fbEl.className = "feedback fb-wait";
+            }
+          });
+        }
+      } else if (target.id === "claimTier6Btn") {
+        submitMilestoneClaim(6);
+      } else if (target.id === "claimTier12Btn") {
+        submitMilestoneClaim(12);
+      } else if (target.dataset.payApprove) {
+        handlePaymentDecision(target.dataset.payApprove, "approve");
+      } else if (target.dataset.payReject) {
+        handlePaymentDecision(target.dataset.payReject, "reject");
+      } else if (target.dataset.refApprove) {
+        handleReferralDecision(target.dataset.refApprove, "approve");
+      } else if (target.dataset.refReject) {
+        handleReferralDecision(target.dataset.refReject, "reject");
+      }
+    });
+
+    checkStatusBtn.addEventListener("click", function () {
+      renderMyCards(lookupWaInput.value.trim());
+    });
+
+    tokenForm.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const fullName = fName.value.trim();
+      const wa = fWa.value.trim();
+      const qty = Math.max(1, parseInt(fQty.value || "1", 10));
+      const amount = qty * TOKEN_PRICE;
+      const trxId = fTrx.value.trim();
+
+      if (!fullName || !wa || !trxId) {
+        formFeedback.textContent = "Please fill all required fields.";
+        formFeedback.className = "feedback fb-err";
+        return;
+      }
+
+      formFeedback.textContent = "Submitting request...";
+      formFeedback.className = "feedback fb-wait";
+
+      try {
+        await sbFetch("dropcheck_requests", {
+          method: "POST",
+          body: JSON.stringify([{
+            full_name: fullName,
+            wa: wa,
+            qty: qty,
+            amount: amount,
+            trx_id: trxId,
+            status: "pending"
+          }])
+        });
+        formFeedback.textContent = "Request submitted! Verification happens daily after 4:30 PM.";
+        formFeedback.className = "feedback fb-ok";
+        fTrx.value = "";
+        fReceipt.value = "";
+        await syncAllData();
+      } catch (err) {
+        formFeedback.textContent = "Submit error: " + err.message;
+        formFeedback.className = "feedback fb-err";
+      }
+    });
+
+    async function syncAllData() {
+      try {
+        const [slotsRes, reqRes, usersRes, claimsRes] = await Promise.allSettled([
+          sbFetch("dropcheck_slots?select=*", { method: "GET" }),
+          sbFetch("dropcheck_requests?select=*", { method: "GET" }),
+          sbFetch("dropcheck_users?select=*", { method: "GET" }),
+          sbFetch("dropcheck_referral_claims?select=*", { method: "GET" })
+        ]);
+
+        if (slotsRes.status === "fulfilled" && Array.isArray(slotsRes.value)) {
+          approvedSlots = slotsRes.value;
+        }
+        if (reqRes.status === "fulfilled" && Array.isArray(reqRes.value)) {
+          allRequests = reqRes.value;
+          pendingRequests = reqRes.value.filter(function (r) {
+            return String(r.status || "pending").toLowerCase() === "pending";
+          });
+        }
+        if (usersRes.status === "fulfilled" && Array.isArray(usersRes.value)) {
+          allUsers = usersRes.value;
+        }
+        if (claimsRes.status === "fulfilled" && Array.isArray(claimsRes.value)) {
+          allClaims = claimsRes.value;
+          myClaims = currentUser
+            ? claimsRes.value.filter(function (c) { return String(c.wa || "").trim() === String(currentUser.wa || "").trim(); })
+            : claimsRes.value;
+        }
+      } catch (e) {}
+
+      renderBoard();
+      renderWinnersBoard();
+      renderMyCards(lookupWaInput.value.trim() || (currentUser && currentUser.wa) || "");
+      renderReferralSection();
+      if (adminPanelModal.classList.contains("open")) {
+        renderAdminApprovals();
+      }
+    }
+
+    refreshSyncBtn.addEventListener("click", function () {
+      syncAllData();
+    });
+
+    setTimeout(function () {
+      const splash = document.getElementById("splashOverlay");
+      if (splash) splash.classList.add("hide");
+    }, 1200);
+
+    applyAuthState();
+    renderBoard();
+    renderWinnersBoard();
+    renderReferralSection();
+  </script>
+</body>
+</html>
