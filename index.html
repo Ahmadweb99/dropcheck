@@ -388,6 +388,14 @@
       font-size: 13.5px;
     }
 
+    input[readonly] {
+      background-color: rgba(15, 23, 42, 0.95);
+      border-color: rgba(250, 204, 21, 0.45);
+      color: #fde047;
+      font-weight: 800;
+      cursor: not-allowed;
+    }
+
     input:focus {
       outline: none;
       border-color: #60a5fa;
@@ -513,26 +521,109 @@
     .fb-wait { color: #fbbf24; }
     .fb-err { color: #f87171; }
 
+    /* Official Approved Entry Card Design */
     .approved-cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 14px;
       margin-top: 12px;
     }
 
-    .token-pass-item {
-      background: linear-gradient(155deg, rgba(34, 197, 94, 0.2), rgba(15, 23, 42, 0.96));
-      border: 1px solid rgba(74, 222, 128, 0.55);
-      border-radius: 12px;
-      padding: 14px;
+    .official-entry-card {
+      position: relative;
+      background: linear-gradient(145deg, #0d1b36 0%, #13254a 52%, #091426 100%);
+      border: 1.5px solid rgba(250, 204, 21, 0.65);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), inset 0 0 24px rgba(59, 130, 246, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    .official-entry-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #facc15, #22c55e, #38bdf8);
+    }
+
+    .official-card-brand {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+    }
+
+    .official-card-sub {
+      display: inline-block;
+      width: fit-content;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #4ade80;
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .official-card-rows {
+      background: rgba(6, 11, 23, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 11px;
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
       gap: 6px;
+      font-size: 13px;
+    }
+
+    .official-card-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.16);
+      padding-bottom: 5px;
+    }
+
+    .official-card-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .official-row-label {
+      color: #94a3b8;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .official-row-val {
+      color: #f8fafc;
+      font-weight: 800;
+      text-align: right;
+    }
+
+    .official-token-highlight {
+      color: #fde047;
+      font-size: 15px;
+      font-weight: 900;
     }
 
     .token-pass-item.pending-pass {
       background: linear-gradient(155deg, rgba(251, 191, 36, 0.18), rgba(15, 23, 42, 0.96));
-      border-color: rgba(251, 191, 36, 0.55);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
     .pass-head-row {
@@ -542,8 +633,7 @@
       gap: 8px;
     }
 
-    .pass-token-code { font-size: 17px; font-weight: 900; color: #4ade80; }
-    .pending-pass .pass-token-code { color: #fbbf24; }
+    .pass-token-code { font-size: 16px; font-weight: 900; color: #fbbf24; }
 
     .badge-approved {
       font-size: 10.5px;
@@ -661,6 +751,14 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+    }
+
+    .claim-submit-card {
+      margin-top: 14px;
+      background: rgba(12, 22, 44, 0.96);
+      border: 1px solid rgba(74, 222, 128, 0.55);
+      border-radius: 13px;
+      padding: 14px;
     }
 
     .info-block {
@@ -956,7 +1054,7 @@
           <div class="qura-hero-pill">Qura Andazi</div>
           <div class="brand-name">DropCheck</div>
           <div id="headerMetaLine" class="brand-meta">
-            Prime Good / Ahmad Shop • JazzCash Till ID: <strong>985083299</strong> • Fixed Rs. 10 / Token • Verification Daily After <strong>4:30 PM</strong>
+            Prime Good / Ahmad Shop • JazzCash Till ID: <strong>985083299</strong> • Fixed Rs. 10 / 1 Token • Verification Daily After <strong>4:30 PM</strong>
           </div>
         </div>
         <div class="topbar-right">
@@ -971,7 +1069,7 @@
       <div class="card">
         <div class="card-top">
           <div class="card-title">Account Access</div>
-          <div class="card-note">Sign Up or Login with Username &amp; WhatsApp</div>
+          <div class="card-note">One WhatsApp number = One account</div>
         </div>
 
         <div class="auth-switch-row">
@@ -983,15 +1081,15 @@
           <div class="stacked-box" style="max-width:100%;">
             <div class="field">
               <label for="suUsername">Username</label>
-              <input id="suUsername" type="text" placeholder="Choose your username" required />
+              <input id="suUsername" type="text" placeholder="Choose your username" maxlength="60" required />
             </div>
             <div class="field">
-              <label for="suWa">WhatsApp Number</label>
-              <input id="suWa" type="tel" placeholder="03XX-XXXXXXX" required />
+              <label for="suWa">WhatsApp Number (Unique per account)</label>
+              <input id="suWa" type="tel" placeholder="03XX-XXXXXXX" maxlength="25" required />
             </div>
             <div class="field">
-              <label for="suRefCode">Referral Code (Optional)</label>
-              <input id="suRefCode" type="text" placeholder="Enter referral code if invited" />
+              <label for="suRefCode">Referral Code (Auto-filled from invite link)</label>
+              <input id="suRefCode" type="text" placeholder="Enter referral code if invited" maxlength="30" />
             </div>
             <button id="signupSubmitBtn" class="btn-primary" type="submit">Sign Up</button>
           </div>
@@ -1002,11 +1100,11 @@
           <div class="stacked-box" style="max-width:100%;">
             <div class="field">
               <label for="liUsername">Username</label>
-              <input id="liUsername" type="text" placeholder="Enter your username" required />
+              <input id="liUsername" type="text" placeholder="Enter your username" maxlength="60" required />
             </div>
             <div class="field">
               <label for="liWa">WhatsApp Number</label>
-              <input id="liWa" type="tel" placeholder="Enter your WhatsApp number" required />
+              <input id="liWa" type="tel" placeholder="Enter your WhatsApp number" maxlength="25" required />
             </div>
             <button id="loginSubmitBtn" class="btn-primary" type="submit">Login</button>
           </div>
@@ -1020,11 +1118,11 @@
         <section class="card">
           <div class="card-top">
             <div class="card-title">My Token Card &amp; Status</div>
-            <div class="card-note">Card appears after approval; Pending shows while under review</div>
+            <div class="card-note">Approved card shows DropCheck • Paid Entry Token • Name • Token # • WhatsApp</div>
           </div>
 
           <div class="stacked-box">
-            <input id="lookupWaInput" type="tel" placeholder="Enter WhatsApp Number (03XX-XXXXXXX)" />
+            <input id="lookupWaInput" type="tel" placeholder="Enter WhatsApp Number (03XX-XXXXXXX)" maxlength="25" />
             <button id="checkStatusBtn" class="btn-primary" type="button">Check My Card</button>
           </div>
 
@@ -1071,37 +1169,37 @@
 
         <div class="card">
           <div class="card-top">
-            <div class="card-title">Buy Tokens &amp; Submit Payment</div>
-            <div class="card-note">Fixed Rs. 10 / Token • Verification Daily After 4:30 PM</div>
+            <div class="card-title">Buy 1 Token &amp; Submit Payment</div>
+            <div class="card-note">Fixed Rs. 10 • 1 Token per entry • Verification Daily After 4:30 PM</div>
           </div>
 
           <div class="payment-box">
             <div style="font-size:13px; color:#cbd5e1;"><strong>Merchant / Shop:</strong> Prime Good / Ahmad Shop</div>
             <div class="till-line">JazzCash Till ID: 985083299</div>
-            <div style="font-size:12.5px; color:#cbd5e1;">Send exact amount (Tokens × Rs. 10) and submit payment details.</div>
+            <div style="font-size:12.5px; color:#cbd5e1;">Fixed entry amount is <strong>Rs. 10</strong> for <strong>1 Token</strong> (cannot be changed).</div>
           </div>
 
           <form id="tokenForm">
             <div class="fields-grid">
               <div class="field">
                 <label for="fName">Full Name</label>
-                <input id="fName" type="text" placeholder="Enter your full name" required />
+                <input id="fName" type="text" placeholder="Enter your full name" maxlength="80" required />
               </div>
               <div class="field">
                 <label for="fWa">WhatsApp Number</label>
-                <input id="fWa" type="tel" placeholder="03XX-XXXXXXX" required />
+                <input id="fWa" type="tel" placeholder="03XX-XXXXXXX" maxlength="25" required />
               </div>
               <div class="field">
-                <label for="fQty">Number of Tokens</label>
-                <input id="fQty" type="number" min="1" max="100" value="1" required />
+                <label for="fQty">Number of Tokens (Locked: 1)</label>
+                <input id="fQty" type="number" value="1" readonly aria-readonly="true" />
               </div>
               <div class="field">
-                <label for="fAmount">Total Amount (Rs.)</label>
-                <input id="fAmount" type="number" readonly value="10" />
+                <label for="fAmount">Fixed Amount (Locked: Rs. 10)</label>
+                <input id="fAmount" type="number" value="10" readonly aria-readonly="true" />
               </div>
               <div class="field">
                 <label for="fTrx">JazzCash Transaction / Reference ID</label>
-                <input id="fTrx" type="text" placeholder="e.g. TRX123456789" required />
+                <input id="fTrx" type="text" placeholder="e.g. TRX123456789" maxlength="50" required />
               </div>
               <div class="field">
                 <label for="fReceipt">Payment Receipt Screenshot</label>
@@ -1181,7 +1279,7 @@
               <div class="rank-title">Milestone 1: 6 Approved Referrals</div>
               <div id="milestone6Desc" class="muted-empty">Complete 6 approved referrals to unlock claim.</div>
               <div>
-                <button id="claimTier6Btn" class="btn-claim" type="button" disabled>Claim 6-Referral Reward</button>
+                <button id="claimTier6Btn" class="btn-claim" type="button" disabled>Congratulation — Claim 6-Referral Reward</button>
               </div>
             </div>
 
@@ -1189,9 +1287,32 @@
               <div class="rank-title">Milestone 2: 12 Approved Referrals</div>
               <div id="milestone12Desc" class="muted-empty">Complete 12 approved referrals to unlock claim.</div>
               <div>
-                <button id="claimTier12Btn" class="btn-claim" type="button" disabled>Claim 12-Referral Reward</button>
+                <button id="claimTier12Btn" class="btn-claim" type="button" disabled>Congratulation — Claim 12-Referral Reward</button>
               </div>
             </div>
+          </div>
+
+          <!-- Form shown when user clicks Claim / Congratulation for 6+ referrals -->
+          <div id="referralClaimFormCard" class="claim-submit-card" style="display:none;">
+            <div class="card-top">
+              <div id="claimFormTitle" class="card-title">6-Referral Reward Claim Form</div>
+              <button id="closeClaimFormBtn" type="button">Close</button>
+            </div>
+            <form id="referralClaimForm">
+              <div class="fields-grid">
+                <div class="field">
+                  <label for="claimFullName">Your Full Name</label>
+                  <input id="claimFullName" type="text" placeholder="Enter your name" maxlength="80" required />
+                </div>
+                <div class="field">
+                  <label for="claimWaNumber">Your WhatsApp Number</label>
+                  <input id="claimWaNumber" type="tel" placeholder="03XX-XXXXXXX" maxlength="25" required />
+                </div>
+              </div>
+              <div style="margin-top:12px;">
+                <button id="submitReferralClaimBtn" class="btn-primary" type="submit">Submit Claim</button>
+              </div>
+            </form>
           </div>
 
           <div id="refClaimFeedback" class="feedback"></div>
@@ -1206,23 +1327,20 @@
           </div>
 
           <div class="info-block">
-            <h3>1. Account Creation, Login &amp; Back Button Session Rules</h3>
+            <h3>1. Account Creation, Unique Number &amp; Session Rules</h3>
             <ul>
-              <li><strong>Sign Up &amp; Login Requirement:</strong> DropCheck mein participate karne aur apna card ya details dekhne ke liye har member ka apna <strong>Username</strong> aur sahi <strong>WhatsApp Number</strong> hona zaroori hai.</li>
+              <li><strong>One Number = One Account:</strong> Har WhatsApp number par sirf ek hi account ban sakta hai. Same number se dobara Sign Up karne par <strong>"Already account exist"</strong> show hoga (username same ho sakta hai, lekin number duplicate nahi hoga).</li>
+              <li><strong>Referral Link Auto-Fill:</strong> Kisi member ke referral link se open karne par uska referral code Sign Up form mein pehle se laga hua milta hai.</li>
               <li><strong>Back / Reload / Re-Open Login Rule:</strong> Jaise hi aap browser ka <strong>Back</strong> button dabayein, page reload karein, ya dobara website open karein, session automatic clear ho jata hai aur aapko dobara apne <strong>Username</strong> aur <strong>WhatsApp Number</strong> se login karna hoga.</li>
-              <li><strong>WhatsApp Number Accuracy:</strong> Apna active aur sahi WhatsApp number darj karein taake token card lookup, verification aur updates mein koi rukawat na aaye.</li>
-              <li><strong>Single Account Discipline:</strong> Ek hi number ya ghalat details ke sath baar baar duplicate accounts banane se avoid karein taake verification process smooth rahay.</li>
             </ul>
           </div>
 
           <div class="info-block">
-            <h3>2. Token Price, 100-Slot Round &amp; Payment Rules</h3>
+            <h3>2. Fixed Rs. 10 / 1 Token, 100-Slot Round &amp; Payment Rules</h3>
             <ul>
-              <li><strong>Fixed Token Price:</strong> Har token ki qeemat <strong>Rs. 10</strong> mukarrar hai. Jitne tokens aap lenge, total amount usi hisab se (<strong>Tokens × Rs. 10</strong>) banti hai.</li>
-              <li><strong>100 Slots Per Round:</strong> Har round mein kul <strong>100 slots (DC001 se DC100 tak)</strong> hote hain. Slots approval ke mutabiq confirm aur board par green highlight kiye jate hain.</li>
+              <li><strong>Fixed Amount &amp; Single Token:</strong> Har entry mein Amount <strong>Rs. 10</strong> aur Tokens <strong>1</strong> mukarrar hain jinhein tabdeel nahi kiya ja sakta.</li>
+              <li><strong>100 Slots Per Round:</strong> Har round mein kul <strong>100 slots (DC001 se DC100 tak)</strong> hote hain. Admin approval ke baad user ko <strong>DropCheck — Paid Entry Token</strong> card milta hai jisme Name, Token Number aur WhatsApp Number show hota hai.</li>
               <li><strong>Official JazzCash Till Payment:</strong> Payment sirf official <strong>JazzCash Till ID: 985083299</strong> (Merchant / Shop: <strong>Prime Good / Ahmad Shop</strong>) par bhejni hogi.</li>
-              <li><strong>Transaction ID &amp; Receipt Submission:</strong> Payment bhejne ke baad apna Full Name, WhatsApp Number, Tokens quantity, JazzCash Transaction / Reference ID, aur payment receipt screenshot form mein submit karein.</li>
-              <li><strong>Pending vs Approved Card:</strong> Request submit karne ke baad jab tak review chal raha ho, status <strong>Pending</strong> show hota hai; approval ke baad aapka official Token Card / slot code show hota hai.</li>
             </ul>
           </div>
 
@@ -1231,16 +1349,15 @@
             <ul>
               <li><strong>Daily Verification Timing:</strong> Submitted payment requests aur receipts ki manual verification rozana <strong>4:30 PM</strong> ke baad hoti hai.</li>
               <li><strong>Prize Structure:</strong> Har round ke rewards is tarah mukarrar hain: <strong>1st Prize: Rs. 200</strong>, <strong>2nd Prize: Rs. 100</strong>, <strong>3rd Prize: Rs. 50</strong>, <strong>4th Prize: Rs. 30</strong>, aur <strong>5th Prize: Rs. 30</strong>.</li>
-              <li><strong>Winners Announcement:</strong> 100 approved users mukammal hone ke baad wheel chalaya jata hai aur winners official <strong>Winners</strong> tab aur wheel page par show hotay hain.</li>
+              <li><strong>Winners Announcement:</strong> 100 approved users mukammal hone ke baad 1–100 wheel chalaya jata hai aur winners tartib war (1st se 5th) unke name aur WhatsApp number ke sath show hotay hain.</li>
             </ul>
           </div>
 
           <div class="info-block">
             <h3>4. Referral Milestones &amp; Claim Rules</h3>
             <ul>
-              <li><strong>Referral Code &amp; Link:</strong> Aap apne <strong>Referral</strong> page se apna referral code aur link copy kar ke naye users ko invite kar sakte hain.</li>
               <li><strong>6 &amp; 12 Approved Referrals:</strong> Referral milestones <strong>6 approved referrals</strong> aur <strong>12 approved referrals</strong> par unlock hote hain.</li>
-              <li><strong>Claim Process:</strong> Jab aapke approved referrals zaroori milestone poore kar lete hain, to aap <strong>Referral</strong> page se apna reward claim submit kar sakte hain.</li>
+              <li><strong>Claim Form:</strong> Jab 6 approved referrals poore ho jayein aur aap claim/congratulation button par click karein, to apna Name aur WhatsApp Number darj kar ke claim submit karein.</li>
             </ul>
           </div>
 
@@ -1249,7 +1366,6 @@
             <ul>
               <li><strong>Zero Tolerance For Fake Receipts:</strong> Kisi bhi qisam ki fake, edited, purani ya ghalat payment receipt ya transaction ID submit karne par request foran reject kar di jati hai.</li>
               <li><strong>Official Updates Only:</strong> Naye rounds, schedules, verification updates aur winner announcements ke liye sirf official <strong>WhatsApp Channel</strong> aur <strong>YouTube Channel</strong> par bharosa karein.</li>
-              <li><strong>Manual Review Authority:</strong> Payment verification, slot allocation aur reward claims ka final review aur approval management ke rules ke mutabiq kiya jata hai.</li>
             </ul>
           </div>
 
@@ -1385,10 +1501,11 @@
     const SUPABASE_URL = "https://vwqjwnnrvqiccmsgshqq.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_nnXgzkltPTUEFTd7issSdQ_4_mldRZ1";
     const OFFICIAL_SITE_URL = "https://ahmadweb99.github.io/dropcheck";
-    const ADMIN_PASSWORD = "powerofmoney";
+    const ADMIN_PASSWORD = "AhmAd@18";
     const CLEAR_ALL_PASSWORD = "clearalldatadropcheck@2027";
     const LOCK_DURATION_MS = 60 * 60 * 1000;
-    const TOKEN_PRICE = 10;
+    const FIXED_TOKEN_QTY = 1;
+    const FIXED_TOKEN_AMOUNT = 10;
     const TOTAL_SLOTS = 100;
 
     const PRIZE_TIERS = [
@@ -1407,6 +1524,7 @@
     let allUsers = [];
     let myClaims = [];
     let allClaims = [];
+    let activeClaimMilestone = null;
     let wheelHasRun = false;
     let announcedWinners = [];
     let wheelRotationDeg = 0;
@@ -1439,6 +1557,41 @@
     const fTrx = document.getElementById("fTrx");
     const fReceipt = document.getElementById("fReceipt");
     const formFeedback = document.getElementById("formFeedback");
+
+    function escapeHtml(val) {
+      return String(val == null ? "" : val)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function normalizeWa(raw) {
+      return String(raw || "").replace(/[^0-9]/g, "").trim();
+    }
+
+    function applyRefFromUrl() {
+      try {
+        const params = new URLSearchParams(window.location.search || "");
+        const refVal = String(params.get("ref") || "").replace(/[^A-Za-z0-9_-]/g, "").trim();
+        const suRefInput = document.getElementById("suRefCode");
+        if (refVal && suRefInput && !suRefInput.value.trim()) {
+          suRefInput.value = refVal;
+        }
+      } catch (e) {}
+    }
+
+    function enforceFixedTokenFields() {
+      if (fQty) {
+        fQty.value = String(FIXED_TOKEN_QTY);
+        fQty.setAttribute("readonly", "readonly");
+      }
+      if (fAmount) {
+        fAmount.value = String(FIXED_TOKEN_AMOUNT);
+        fAmount.setAttribute("readonly", "readonly");
+      }
+    }
 
     function clearStoredSessions() {
       try {
@@ -1491,6 +1644,7 @@
         if (!fName.value.trim()) {
           fName.value = currentUser.username;
         }
+        enforceFixedTokenFields();
       } else {
         currentUser = null;
         authGateSection.style.display = "block";
@@ -1501,6 +1655,7 @@
         activeUserChip.style.display = "none";
         activeUserChip.textContent = "";
         logoutUserBtn.style.display = "none";
+        applyRefFromUrl();
       }
     }
 
@@ -1531,6 +1686,7 @@
       loginForm.style.display = "none";
       signupFeedback.textContent = "";
       loginFeedback.textContent = "";
+      applyRefFromUrl();
     });
 
     modeLoginBtn.addEventListener("click", function () {
@@ -1569,19 +1725,31 @@
     signupForm.addEventListener("submit", async function (e) {
       e.preventDefault();
       const username = document.getElementById("suUsername").value.trim();
-      const wa = document.getElementById("suWa").value.trim();
+      const waRaw = document.getElementById("suWa").value.trim();
+      const waClean = normalizeWa(waRaw);
       const refCode = document.getElementById("suRefCode").value.trim();
 
-      if (!username || !wa) {
-        signupFeedback.textContent = "Please enter both Username and WhatsApp Number.";
+      if (!username || !waClean || waClean.length < 7) {
+        signupFeedback.textContent = "Please enter a valid Username and WhatsApp Number.";
         signupFeedback.className = "feedback fb-err";
         return;
       }
 
-      signupFeedback.textContent = "Creating account...";
+      signupFeedback.textContent = "Checking WhatsApp number & creating account...";
       signupFeedback.className = "feedback fb-wait";
 
       try {
+        const existingUsers = await sbFetch("dropcheck_users?select=*", { method: "GET" });
+        const duplicatePhone = Array.isArray(existingUsers) && existingUsers.some(function (u) {
+          return normalizeWa(u.wa) === waClean;
+        });
+
+        if (duplicatePhone) {
+          signupFeedback.textContent = "Already account exist with this WhatsApp number.";
+          signupFeedback.className = "feedback fb-err";
+          return;
+        }
+
         const userId = "u_" + Date.now() + "_" + Math.random().toString(36).substring(2, 7);
         const generatedCode = ("DC" + Math.random().toString(36).substring(2, 7)).toUpperCase();
 
@@ -1590,7 +1758,7 @@
           body: JSON.stringify([{
             id: userId,
             username: username,
-            wa: wa,
+            wa: waRaw,
             ref_code: generatedCode,
             referral_code: generatedCode,
             referred_by: refCode || null
@@ -1600,7 +1768,7 @@
         const userRow = Array.isArray(created) && created[0] ? created[0] : {
           id: userId,
           username: username,
-          wa: wa,
+          wa: waRaw,
           ref_code: generatedCode,
           referral_code: generatedCode
         };
@@ -1618,9 +1786,10 @@
     loginForm.addEventListener("submit", async function (e) {
       e.preventDefault();
       const username = document.getElementById("liUsername").value.trim();
-      const wa = document.getElementById("liWa").value.trim();
+      const waRaw = document.getElementById("liWa").value.trim();
+      const waClean = normalizeWa(waRaw);
 
-      if (!username || !wa) {
+      if (!username || !waClean) {
         loginFeedback.textContent = "Please enter Username and WhatsApp Number.";
         loginFeedback.className = "feedback fb-err";
         return;
@@ -1630,16 +1799,18 @@
       loginFeedback.className = "feedback fb-wait";
 
       try {
-        const query = "dropcheck_users?username=eq." + encodeURIComponent(username) + "&wa=eq." + encodeURIComponent(wa) + "&select=*";
-        const rows = await sbFetch(query, { method: "GET" });
+        const rows = await sbFetch("dropcheck_users?username=eq." + encodeURIComponent(username) + "&select=*", { method: "GET" });
+        const matched = Array.isArray(rows) && rows.find(function (u) {
+          return String(u.username || "").trim() === username && normalizeWa(u.wa) === waClean;
+        });
 
-        if (!Array.isArray(rows) || rows.length === 0) {
+        if (!matched) {
           loginFeedback.textContent = "Invalid Username or WhatsApp Number.";
           loginFeedback.className = "feedback fb-err";
           return;
         }
 
-        currentUser = rows[0];
+        currentUser = matched;
         loginFeedback.textContent = "Login successful!";
         loginFeedback.className = "feedback fb-ok";
         applyAuthState();
@@ -1654,9 +1825,10 @@
       forceReLoginOnBackOrReload();
     });
 
-    fQty.addEventListener("input", function () {
-      const qty = Math.max(1, parseInt(fQty.value || "1", 10));
-      fAmount.value = qty * TOKEN_PRICE;
+    [fQty, fAmount].forEach(function (inp) {
+      if (!inp) return;
+      inp.addEventListener("input", enforceFixedTokenFields);
+      inp.addEventListener("change", enforceFixedTokenFields);
     });
 
     function buildWheelSvg() {
@@ -1760,13 +1932,13 @@
         grid.innerHTML = PRIZE_TIERS.map(function (tier, idx) {
           const winner = wheelHasRun ? announcedWinners[idx] : null;
           const statusText = winner
-            ? (winner.code + " • " + winner.name + " • " + winner.wa)
+            ? (escapeHtml(winner.code) + " • " + escapeHtml(winner.name) + " • " + escapeHtml(winner.wa))
             : "Pending (After Wheel)";
           return (
             '<div class="winner-rank-card">' +
               "<div>" +
-                '<div class="rank-title">' + tier.rank + "</div>" +
-                '<div class="rank-prize">' + tier.prize + "</div>" +
+                '<div class="rank-title">' + escapeHtml(tier.rank) + "</div>" +
+                '<div class="rank-prize">' + escapeHtml(tier.prize) + "</div>" +
               "</div>" +
               '<div class="rank-status ' + (winner ? "won" : "") + '">' + statusText + "</div>" +
             "</div>"
@@ -1782,10 +1954,10 @@
             return (
               '<div class="winner-detail-row">' +
                 "<div>" +
-                  '<strong style="color:#facc15;">' + (idx + 1) + ". " + w.rank + "</strong> (" + w.prize + ")<br>" +
-                  "<strong>Name:</strong> " + w.name + " • <strong>Slot:</strong> " + w.code +
+                  '<strong style="color:#facc15;">' + (idx + 1) + ". " + escapeHtml(w.rank) + "</strong> (" + escapeHtml(w.prize) + ")<br>" +
+                  "<strong>Name:</strong> " + escapeHtml(w.name) + " • <strong>Slot:</strong> " + escapeHtml(w.code) +
                 "</div>" +
-                '<div style="color:#4ade80; font-weight:800;">WhatsApp: ' + w.wa + "</div>" +
+                '<div style="color:#4ade80; font-weight:800;">WhatsApp: ' + escapeHtml(w.wa) + "</div>" +
               "</div>"
             );
           }).join("");
@@ -1794,32 +1966,45 @@
     }
 
     function renderMyCards(waFilter) {
-      const targetWa = (waFilter || (currentUser && currentUser.wa) || "").trim();
-      if (!targetWa) {
+      const targetWaRaw = (waFilter || (currentUser && currentUser.wa) || "").trim();
+      const targetWaClean = normalizeWa(targetWaRaw);
+
+      if (!targetWaClean) {
         myCardsContainer.innerHTML = '<div class="muted-empty">Enter your WhatsApp number and tap Check My Card to view your status.</div>';
         return;
       }
 
       const userApproved = approvedSlots.filter(function (item) {
-        return String(item.wa || "").trim() === targetWa;
+        return normalizeWa(item.wa) === targetWaClean;
       });
       const userPending = pendingRequests.filter(function (item) {
-        return String(item.wa || "").trim() === targetWa;
+        return normalizeWa(item.wa) === targetWaClean;
       });
 
       let cardsHtml = "";
       userApproved.forEach(function (item) {
         const slotNum = Number(item.slot_number || 0);
-        const code = slotNum ? ("DC" + String(slotNum).padStart(3, "0")) : (item.token_code || "APPROVED");
+        const tokenCode = slotNum ? ("DC" + String(slotNum).padStart(3, "0")) : (item.token_code || "APPROVED");
         cardsHtml +=
-          '<div class="token-pass-item">' +
+          '<div class="official-entry-card">' +
             '<div class="pass-head-row">' +
-              '<div class="pass-token-code">' + code + "</div>" +
+              '<div class="official-card-brand">DropCheck</div>' +
               '<span class="badge-approved">Approved</span>' +
             "</div>" +
-            '<div class="pass-detail-lines">' +
-              "<strong>Name:</strong> " + (item.full_name || "-") + "<br>" +
-              "<strong>WhatsApp:</strong> " + (item.wa || "-") +
+            '<div class="official-card-sub">Paid Entry Token</div>' +
+            '<div class="official-card-rows">' +
+              '<div class="official-card-row">' +
+                '<span class="official-row-label">Name</span>' +
+                '<span class="official-row-val">' + escapeHtml(item.full_name || "-") + "</span>" +
+              "</div>" +
+              '<div class="official-card-row">' +
+                '<span class="official-row-label">Token Number</span>' +
+                '<span class="official-row-val official-token-highlight">' + escapeHtml(tokenCode) + "</span>" +
+              "</div>" +
+              '<div class="official-card-row">' +
+                '<span class="official-row-label">WhatsApp</span>' +
+                '<span class="official-row-val">' + escapeHtml(item.wa || "-") + "</span>" +
+              "</div>" +
             "</div>" +
           "</div>";
       });
@@ -1832,15 +2017,15 @@
               '<span class="badge-pending">Pending</span>' +
             "</div>" +
             '<div class="pass-detail-lines">' +
-              "<strong>Name:</strong> " + (item.full_name || "-") + "<br>" +
-              "<strong>Tokens:</strong> " + (item.qty || 1) + " • <strong>Amount:</strong> Rs. " + (item.amount || 0) + "<br>" +
-              "<strong>Trx ID:</strong> " + (item.trx_id || "-") +
+              "<strong>Name:</strong> " + escapeHtml(item.full_name || "-") + "<br>" +
+              "<strong>Tokens:</strong> 1 • <strong>Amount:</strong> Rs. 10<br>" +
+              "<strong>Trx ID:</strong> " + escapeHtml(item.trx_id || "-") +
             "</div>" +
           "</div>";
       });
 
       if (!cardsHtml) {
-        cardsHtml = '<div class="muted-empty">No approved or pending tokens found for ' + targetWa + ".</div>";
+        cardsHtml = '<div class="muted-empty">No approved or pending tokens found for ' + escapeHtml(targetWaRaw) + ".</div>";
       }
       myCardsContainer.innerHTML = cardsHtml;
     }
@@ -1851,12 +2036,12 @@
       if (!myCode) return 0;
 
       const approvedWaSet = new Set(
-        approvedSlots.map(function (s) { return String(s.wa || "").trim(); }).filter(Boolean)
+        approvedSlots.map(function (s) { return normalizeWa(s.wa); }).filter(Boolean)
       );
 
       return allUsers.filter(function (u) {
         const inviter = String(u.referred_by || "").trim();
-        const invitedWa = String(u.wa || "").trim();
+        const invitedWa = normalizeWa(u.wa);
         return inviter === myCode && invitedWa && approvedWaSet.has(invitedWa);
       }).length;
     }
@@ -1895,31 +2080,64 @@
 
       if (desc6El) {
         desc6El.textContent = claimed6
-          ? "Congratulation! Your 6-referral reward claim has been recorded."
-          : (count >= 6 ? "Congratulation! You reached 6 approved referrals." : ("Progress: " + count + " of 6 approved referrals."));
+          ? "Congratulation! Your 6-referral reward claim has been submitted."
+          : (count >= 6 ? "Congratulation! You reached 6 approved referrals. Click below to fill claim form." : ("Progress: " + count + " of 6 approved referrals."));
       }
 
       if (desc12El) {
         desc12El.textContent = claimed12
-          ? "Congratulation! Your 12-referral reward claim has been recorded."
-          : (count >= 12 ? "Congratulation! You reached 12 approved referrals." : ("Progress: " + count + " of 12 approved referrals."));
+          ? "Congratulation! Your 12-referral reward claim has been submitted."
+          : (count >= 12 ? "Congratulation! You reached 12 approved referrals. Click below to fill claim form." : ("Progress: " + count + " of 12 approved referrals."));
       }
 
       if (btn6) {
         btn6.disabled = !(count >= 6 && !claimed6);
-        btn6.textContent = claimed6 ? "Claimed (6 Referrals)" : "Claim 6-Referral Reward";
+        btn6.textContent = claimed6 ? "Claimed (6 Referrals)" : "Congratulation — Claim 6-Referral Reward";
       }
 
       if (btn12) {
         btn12.disabled = !(count >= 12 && !claimed12);
-        btn12.textContent = claimed12 ? "Claimed (12 Referrals)" : "Claim 12-Referral Reward";
+        btn12.textContent = claimed12 ? "Claimed (12 Referrals)" : "Congratulation — Claim 12-Referral Reward";
       }
     }
 
-    async function submitMilestoneClaim(milestone) {
-      const claimFb = document.getElementById("refClaimFeedback");
+    function openClaimForm(milestone) {
       const count = computeApprovedReferralCount();
       if (!currentUser || count < milestone) return;
+      activeClaimMilestone = milestone;
+
+      const card = document.getElementById("referralClaimFormCard");
+      const title = document.getElementById("claimFormTitle");
+      const nameInput = document.getElementById("claimFullName");
+      const waInput = document.getElementById("claimWaNumber");
+
+      if (title) title.textContent = "Congratulation! " + milestone + "-Referral Reward Claim Form";
+      if (nameInput && !nameInput.value.trim()) nameInput.value = currentUser.username || "";
+      if (waInput && !waInput.value.trim()) waInput.value = currentUser.wa || "";
+      if (card) card.style.display = "block";
+    }
+
+    document.getElementById("closeClaimFormBtn").addEventListener("click", function () {
+      activeClaimMilestone = null;
+      document.getElementById("referralClaimFormCard").style.display = "none";
+    });
+
+    document.getElementById("referralClaimForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const claimFb = document.getElementById("refClaimFeedback");
+      const nameVal = document.getElementById("claimFullName").value.trim();
+      const waVal = document.getElementById("claimWaNumber").value.trim();
+      const milestone = activeClaimMilestone || 6;
+      const count = computeApprovedReferralCount();
+
+      if (!currentUser || count < milestone) return;
+      if (!nameVal || !normalizeWa(waVal)) {
+        if (claimFb) {
+          claimFb.textContent = "Please enter your Name and WhatsApp Number.";
+          claimFb.className = "feedback fb-err";
+        }
+        return;
+      }
 
       if (claimFb) {
         claimFb.textContent = "Submitting " + milestone + "-referral reward claim...";
@@ -1932,17 +2150,19 @@
           body: JSON.stringify([{
             id: "clm_" + Date.now() + "_" + milestone,
             user_id: currentUser.id || currentUser.username,
-            username: currentUser.username,
-            wa: currentUser.wa,
+            username: nameVal,
+            wa: waVal,
             ref_code: currentUser.ref_code || currentUser.referral_code || "",
             milestone: milestone,
             approved_count_snapshot: count,
             status: "pending"
           }])
         });
+        activeClaimMilestone = null;
+        document.getElementById("referralClaimFormCard").style.display = "none";
         await syncAllData();
         if (claimFb) {
-          claimFb.textContent = "Congratulation! Claim for " + milestone + " approved referrals submitted.";
+          claimFb.textContent = "Congratulation! Your claim has been submitted.";
           claimFb.className = "feedback fb-ok";
         }
       } catch (err) {
@@ -1951,7 +2171,7 @@
           claimFb.className = "feedback fb-err";
         }
       }
-    }
+    });
 
     const adminPassModal = document.getElementById("adminPassModal");
     const adminFullPage = document.getElementById("adminFullPage");
@@ -2059,33 +2279,30 @@
 
       try {
         if (decision === "approve") {
-          const qty = Math.max(1, parseInt(target.qty || "1", 10));
-          for (let q = 0; q < qty; q++) {
-            const slotNum = getNextAvailableSlot();
-            if (!slotNum) {
-              throw new Error("All 100 slots (DC001-DC100) are already filled.");
-            }
-            const code = "DC" + String(slotNum).padStart(3, "0");
-            await sbFetch("dropcheck_slots", {
-              method: "POST",
-              body: JSON.stringify([{
-                slot_number: slotNum,
-                token_code: code,
-                full_name: target.full_name,
-                wa: target.wa,
-                trx_id: target.trx_id || "",
-                amount: TOKEN_PRICE
-              }])
-            });
-            approvedSlots.push({
+          const slotNum = getNextAvailableSlot();
+          if (!slotNum) {
+            throw new Error("All 100 slots (DC001-DC100) are already filled.");
+          }
+          const code = "DC" + String(slotNum).padStart(3, "0");
+          await sbFetch("dropcheck_slots", {
+            method: "POST",
+            body: JSON.stringify([{
               slot_number: slotNum,
               token_code: code,
               full_name: target.full_name,
               wa: target.wa,
               trx_id: target.trx_id || "",
-              amount: TOKEN_PRICE
-            });
-          }
+              amount: FIXED_TOKEN_AMOUNT
+            }])
+          });
+          approvedSlots.push({
+            slot_number: slotNum,
+            token_code: code,
+            full_name: target.full_name,
+            wa: target.wa,
+            trx_id: target.trx_id || "",
+            amount: FIXED_TOKEN_AMOUNT
+          });
         }
 
         await sbFetch("dropcheck_requests?id=eq." + encodeURIComponent(reqId), {
@@ -2151,10 +2368,11 @@
       } else {
         payList.innerHTML = pendingPay.map(function (r) {
           const imgSrc = getRequestReceiptSrc(r);
+          const safeSrc = escapeHtml(imgSrc);
           const receiptBlock = imgSrc
             ? (
               '<div style="display:flex; flex-direction:column; align-items:center;">' +
-                '<img class="receipt-thumb" src="' + imgSrc + '" alt="Payment Receipt" data-view-img="' + encodeURIComponent(imgSrc) + '" />' +
+                '<img class="receipt-thumb" src="' + safeSrc + '" alt="Payment Receipt" data-view-img="' + encodeURIComponent(imgSrc) + '" />' +
                 '<button class="receipt-link-btn" type="button" data-view-img="' + encodeURIComponent(imgSrc) + '">Full Image</button>' +
               "</div>"
             )
@@ -2165,13 +2383,13 @@
               '<div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">' +
                 receiptBlock +
                 '<div class="pass-detail-lines">' +
-                  "<strong>" + (r.full_name || "-") + "</strong> • WhatsApp: <strong>" + (r.wa || "-") + "</strong><br>" +
-                  "Tokens: <strong>" + (r.qty || 1) + "</strong> • Amount: <strong>Rs. " + (r.amount || 0) + "</strong> • Trx: <strong>" + (r.trx_id || "-") + "</strong>" +
+                  "<strong>" + escapeHtml(r.full_name || "-") + "</strong> • WhatsApp: <strong>" + escapeHtml(r.wa || "-") + "</strong><br>" +
+                  "Tokens: <strong>1</strong> • Amount: <strong>Rs. 10</strong> • Trx: <strong>" + escapeHtml(r.trx_id || "-") + "</strong>" +
                 "</div>" +
               "</div>" +
               '<div style="display:flex; gap:8px;">' +
-                '<button class="btn-claim" type="button" data-pay-approve="' + r.id + '">Approve</button>' +
-                '<button class="btn-reject" type="button" data-pay-reject="' + r.id + '">Reject</button>' +
+                '<button class="btn-claim" type="button" data-pay-approve="' + escapeHtml(r.id) + '">Approve</button>' +
+                '<button class="btn-reject" type="button" data-pay-reject="' + escapeHtml(r.id) + '">Reject</button>' +
               "</div>" +
             "</div>"
           );
@@ -2189,12 +2407,12 @@
           return (
             '<div class="admin-item">' +
               '<div class="pass-detail-lines">' +
-                "<strong>" + (c.username || "-") + "</strong> • WhatsApp: <strong>" + (c.wa || "-") + "</strong><br>" +
-                "Milestone: <strong>" + (c.milestone || "-") + " Referrals</strong> • Approved Snapshot: <strong>" + (c.approved_count_snapshot || 0) + "</strong>" +
+                "<strong>" + escapeHtml(c.username || "-") + "</strong> • WhatsApp: <strong>" + escapeHtml(c.wa || "-") + "</strong><br>" +
+                "Milestone: <strong>" + escapeHtml(c.milestone || "-") + " Referrals</strong> • Approved Snapshot: <strong>" + escapeHtml(c.approved_count_snapshot || 0) + "</strong>" +
               "</div>" +
               '<div style="display:flex; gap:8px;">' +
-                '<button class="btn-claim" type="button" data-ref-approve="' + c.id + '">Approve</button>' +
-                '<button class="btn-reject" type="button" data-ref-reject="' + c.id + '">Reject</button>' +
+                '<button class="btn-claim" type="button" data-ref-approve="' + escapeHtml(c.id) + '">Approve</button>' +
+                '<button class="btn-reject" type="button" data-ref-reject="' + escapeHtml(c.id) + '">Reject</button>' +
               "</div>" +
             "</div>"
           );
@@ -2227,11 +2445,11 @@
         rowsHtml +=
           "<tr>" +
             "<td>" + (idx + 1) + "</td>" +
-            '<td style="color:#4ade80; font-weight:800;">' + code + "</td>" +
-            "<td><strong>" + (item.full_name || "-") + "</strong></td>" +
-            "<td>" + (item.wa || "-") + "</td>" +
-            "<td>" + (item.trx_id || "-") + "</td>" +
-            "<td>Rs. " + (item.amount || TOKEN_PRICE) + "</td>" +
+            '<td style="color:#4ade80; font-weight:800;">' + escapeHtml(code) + "</td>" +
+            "<td><strong>" + escapeHtml(item.full_name || "-") + "</strong></td>" +
+            "<td>" + escapeHtml(item.wa || "-") + "</td>" +
+            "<td>" + escapeHtml(item.trx_id || "-") + "</td>" +
+            "<td>Rs. 10</td>" +
           "</tr>";
       });
 
@@ -2379,9 +2597,9 @@
           });
         }
       } else if (target.id === "claimTier6Btn") {
-        submitMilestoneClaim(6);
+        openClaimForm(6);
       } else if (target.id === "claimTier12Btn") {
-        submitMilestoneClaim(12);
+        openClaimForm(12);
       } else if (target.dataset.payApprove) {
         handlePaymentDecision(target.dataset.payApprove, "approve");
       } else if (target.dataset.payReject) {
@@ -2392,9 +2610,11 @@
         handleReferralDecision(target.dataset.refReject, "reject");
       } else if (target.dataset.viewImg) {
         const src = decodeURIComponent(target.dataset.viewImg);
-        const win = window.open("", "_blank", "noopener,noreferrer");
-        if (win) {
-          win.document.write('<title>Receipt Screenshot</title><body style="margin:0;background:#080d1a;display:flex;align-items:center;justify-content:center;min-height:100vh;"><img src="' + src + '" style="max-width:100%;max-height:100vh;border-radius:8px;" /></body>');
+        if (/^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(src)) {
+          const win = window.open("", "_blank", "noopener,noreferrer");
+          if (win) {
+            win.document.write('<title>Receipt Screenshot</title><body style="margin:0;background:#080d1a;display:flex;align-items:center;justify-content:center;min-height:100vh;"><img src="' + escapeHtml(src) + '" style="max-width:100%;max-height:100vh;border-radius:8px;" /></body>');
+          }
         }
       }
     });
@@ -2405,6 +2625,14 @@
 
     function readFileAsDataUrl(file) {
       return new Promise(function (resolve, reject) {
+        if (!file || !String(file.type || "").startsWith("image/")) {
+          reject(new Error("Please choose a valid image file."));
+          return;
+        }
+        if (file.size > 4 * 1024 * 1024) {
+          reject(new Error("Image size must be 4 MB or less."));
+          return;
+        }
         const reader = new FileReader();
         reader.onload = function () { resolve(String(reader.result || "")); };
         reader.onerror = function () { reject(new Error("Could not read receipt screenshot.")); };
@@ -2414,14 +2642,16 @@
 
     tokenForm.addEventListener("submit", async function (e) {
       e.preventDefault();
+      enforceFixedTokenFields();
+
       const fullName = fName.value.trim();
       const wa = fWa.value.trim();
-      const qty = Math.max(1, parseInt(fQty.value || "1", 10));
-      const amount = qty * TOKEN_PRICE;
+      const qty = FIXED_TOKEN_QTY;
+      const amount = FIXED_TOKEN_AMOUNT;
       const trxId = fTrx.value.trim();
       const file = fReceipt.files && fReceipt.files[0];
 
-      if (!fullName || !wa || !trxId) {
+      if (!fullName || !normalizeWa(wa) || !trxId) {
         formFeedback.textContent = "Please fill all required fields.";
         formFeedback.className = "feedback fb-err";
         return;
@@ -2467,10 +2697,11 @@
           localReceiptsMap[createdId] = receiptData;
         }
 
-        formFeedback.textContent = "Request submitted! Verification happens daily after 4:30 PM.";
+        formFeedback.textContent = "Request submitted (1 Token / Rs. 10)! Verification happens daily after 4:30 PM.";
         formFeedback.className = "feedback fb-ok";
         fTrx.value = "";
         fReceipt.value = "";
+        enforceFixedTokenFields();
         await syncAllData();
       } catch (err) {
         formFeedback.textContent = "Submit error: " + err.message;
@@ -2507,7 +2738,7 @@
         if (claimsRes.status === "fulfilled" && Array.isArray(claimsRes.value)) {
           allClaims = claimsRes.value;
           myClaims = currentUser
-            ? claimsRes.value.filter(function (c) { return String(c.wa || "").trim() === String(currentUser.wa || "").trim(); })
+            ? claimsRes.value.filter(function (c) { return normalizeWa(c.wa) === normalizeWa(currentUser.wa); })
             : claimsRes.value;
         }
       } catch (e) {}
@@ -2531,6 +2762,8 @@
       if (splash) splash.classList.add("hide");
     }, 1200);
 
+    enforceFixedTokenFields();
+    applyRefFromUrl();
     buildWheelSvg();
     applyAuthState();
     renderBoard();
