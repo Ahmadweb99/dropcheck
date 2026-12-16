@@ -3,41 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>Qura Andazi — DropCheck • Prime Good</title>
+  <title>DropCheck — Qura Andazi</title>
   <style>
     :root {
-      --bg: #080d1a;
-      --surface: rgba(17, 25, 45, 0.92);
-      --surface-2: rgba(27, 39, 68, 0.95);
-      --line: rgba(96, 165, 250, 0.24);
-      --ink: #f1f5f9;
-      --sub: #a5b4fc;
-      --ok: #16a34a;
+      --bg: #070d1b;
+      --ink: #f8fafc;
+      --sub: #94a3b8;
+      --line: rgba(96, 165, 250, 0.25);
       --ok-bg: rgba(34, 197, 94, 0.16);
-      --wait: #d97706;
       --wait-bg: rgba(251, 191, 36, 0.16);
-      --danger: #dc2626;
-      --accent: #2563eb;
-      --gold: #eab308;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
-    html, body {
-      width: 100%;
-      overflow-x: hidden;
-      background: linear-gradient(145deg, #091124 0%, #111836 48%, #0b1628 100%);
-      color: var(--ink);
-      line-height: 1.55;
-      position: relative;
+    body {
       min-height: 100vh;
+      background: linear-gradient(145deg, #070d1b 0%, #0e1830 50%, #071120 100%);
+      color: var(--ink);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes spinArc {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
     }
 
     .ambient-bg {
@@ -51,35 +50,32 @@
     .orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(60px);
-      opacity: 0.28;
+      filter: blur(70px);
+      opacity: 0.26;
     }
 
     .orb-1 {
       width: 280px;
       height: 280px;
-      background: #3b82f6;
       top: -60px;
-      left: -60px;
-      animation: driftOrb1 11s ease-in-out infinite;
+      left: -50px;
+      background: #2563eb;
     }
 
     .orb-2 {
       width: 260px;
       height: 260px;
-      background: #10b981;
-      top: 34%;
-      right: -70px;
-      animation: driftOrb2 13s ease-in-out infinite;
+      bottom: 80px;
+      right: -60px;
+      background: #7c3aed;
     }
 
     .orb-3 {
-      width: 300px;
-      height: 300px;
-      background: #a855f7;
-      bottom: 50px;
-      left: 18%;
-      animation: driftOrb3 14s ease-in-out infinite;
+      width: 220px;
+      height: 220px;
+      top: 42%;
+      left: 35%;
+      background: #0d9488;
     }
 
     .spark {
@@ -87,50 +83,27 @@
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: #7dd3fc;
-      box-shadow: 0 0 12px #7dd3fc;
-      opacity: 0.65;
+      background: #fde047;
+      opacity: 0.45;
+      animation: gentleFloat 3.5s ease-in-out infinite;
     }
 
-    .spark.s1 { top: 18%; left: 15%; animation: floatSpark 5.5s ease-in-out infinite; }
-    .spark.s2 { top: 28%; right: 20%; background: #86efac; box-shadow: 0 0 12px #86efac; animation: floatSpark 6.8s ease-in-out infinite 1s; }
-    .spark.s3 { top: 62%; left: 10%; background: #fde047; box-shadow: 0 0 12px #fde047; animation: floatSpark 6.2s ease-in-out infinite 2s; }
-    .spark.s4 { top: 72%; right: 14%; background: #f472b6; box-shadow: 0 0 12px #f472b6; animation: floatSpark 7.4s ease-in-out infinite 1.5s; }
-
-    @keyframes driftOrb1 {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(45px, 35px) scale(1.14); }
-    }
-
-    @keyframes driftOrb2 {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(-45px, -30px) scale(1.16); }
-    }
-
-    @keyframes driftOrb3 {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(35px, -35px) scale(0.95); }
-    }
-
-    @keyframes floatSpark {
-      0%, 100% { transform: translateY(0px) scale(1); opacity: 0.45; }
-      50% { transform: translateY(-18px) scale(1.35); opacity: 0.95; }
-    }
+    .s1 { top: 18%; left: 14%; }
+    .s2 { top: 28%; right: 18%; animation-delay: 0.8s; }
+    .s3 { bottom: 26%; left: 22%; animation-delay: 1.4s; }
+    .s4 { bottom: 18%; right: 14%; animation-delay: 2s; }
 
     #splashOverlay {
       position: fixed;
       inset: 0;
       z-index: 2000;
-      background: radial-gradient(circle at 20% 25%, rgba(37, 99, 235, 0.3), transparent 45%),
-                  radial-gradient(circle at 80% 30%, rgba(22, 163, 74, 0.28), transparent 45%),
-                  radial-gradient(circle at 50% 80%, rgba(168, 85, 247, 0.28), transparent 50%),
-                  #091022;
+      background: radial-gradient(circle at center, #132246 0%, #060b16 78%);
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      flex-direction: column;
-      padding: 20px;
-      transition: opacity 0.55s ease, visibility 0.55s ease;
+      gap: 10px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
     }
 
     #splashOverlay.hide {
@@ -141,90 +114,144 @@
 
     .color-orb-stage {
       position: relative;
-      width: 150px;
-      height: 150px;
+      width: 84px;
+      height: 84px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 14px;
     }
 
     .color-arc {
       position: absolute;
       inset: 0;
       border-radius: 50%;
-      background: conic-gradient(#3b82f6, #22c55e, #facc15, #ef4444, #a855f7, #06b6d4, #3b82f6);
-      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px));
-      mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px));
-      animation: spinMerge 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      border: 3px solid transparent;
+      border-top-color: #38bdf8;
+      border-right-color: #facc15;
+      animation: spinArc 1.1s linear infinite;
     }
 
     .color-core {
-      width: 100px;
-      height: 100px;
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.38), rgba(22, 163, 74, 0.38), rgba(234, 179, 8, 0.38));
-      filter: blur(2px);
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      box-shadow: 0 0 24px rgba(59, 130, 246, 0.55);
     }
 
     .splash-brand {
-      font-size: 32px;
+      font-size: 26px;
       font-weight: 900;
-      background: linear-gradient(90deg, #60a5fa, #4ade80, #facc15, #c084fc);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      text-align: center;
+      letter-spacing: 0.5px;
+      color: #ffffff;
     }
 
     .splash-sub {
-      font-size: 13px;
-      color: #cbd5e1;
-      margin-top: 4px;
-      text-align: center;
-    }
-
-    @keyframes spinMerge {
-      0% { transform: rotate(0deg) scale(1.2); opacity: 0.4; }
-      100% { transform: rotate(540deg) scale(0.95); opacity: 0.95; }
-    }
-
-    @keyframes gentleFloat {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
+      font-size: 12.5px;
+      color: #93c5fd;
+      font-weight: 600;
     }
 
     .wrap {
       position: relative;
       z-index: 1;
-      width: 100%;
-      max-width: 960px;
+      max-width: 920px;
       margin: 0 auto;
-      padding: 16px 12px 100px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      padding: 16px 14px 104px;
     }
 
     .card {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(160deg, rgba(22, 33, 62, 0.92), rgba(13, 20, 40, 0.95));
-      backdrop-filter: blur(12px);
+      background: linear-gradient(155deg, rgba(17, 27, 52, 0.94), rgba(10, 16, 32, 0.96));
       border: 1px solid var(--line);
-      border-radius: 14px;
+      border-radius: 15px;
       padding: 16px;
-      box-shadow: 0 10px 26px rgba(2, 6, 23, 0.45);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .qura-hero-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #fde047;
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .brand-name {
+      font-size: 24px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .brand-meta {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .user-chip {
+      background: rgba(59, 130, 246, 0.22);
+      border: 1px solid rgba(147, 197, 253, 0.5);
+      color: #bfdbfe;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 999px;
+    }
+
+    .auth-gate-wrap {
+      margin-top: 14px;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .auth-switch-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .auth-mode-btn {
+      padding: 9px 12px;
+      font-size: 13px;
+    }
+
+    .auth-mode-btn.active {
+      background: linear-gradient(135deg, #3b82f6, #6366f1);
+      border-color: #93c5fd;
+      color: #ffffff;
     }
 
     .card-top {
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 8px;
+      margin-bottom: 12px;
       padding-bottom: 10px;
-      margin-bottom: 14px;
       border-bottom: 1px solid var(--line);
     }
 
@@ -237,86 +264,6 @@
     .card-note {
       font-size: 12px;
       color: var(--sub);
-    }
-
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .user-chip {
-      font-size: 12.5px;
-      font-weight: 800;
-      color: #86efac;
-      background: rgba(22, 163, 74, 0.16);
-      border: 1px solid rgba(74, 222, 128, 0.45);
-      padding: 6px 12px;
-      border-radius: 999px;
-    }
-
-    .qura-hero-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 13.5px;
-      font-weight: 900;
-      color: #fef08a;
-      background: linear-gradient(135deg, rgba(234, 179, 8, 0.24), rgba(37, 99, 235, 0.26));
-      border: 1px solid rgba(250, 204, 21, 0.65);
-      border-radius: 999px;
-      padding: 4px 13px;
-      margin-bottom: 6px;
-    }
-
-    .brand-name {
-      font-size: 22px;
-      font-weight: 900;
-      background: linear-gradient(90deg, #ffffff, #93c5fd, #86efac);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .brand-meta {
-      font-size: 12.5px;
-      color: var(--sub);
-      margin-top: 3px;
-      display: none;
-    }
-
-    .auth-gate-wrap {
-      max-width: 480px;
-      width: 100%;
-      margin: 10px auto;
-    }
-
-    .auth-switch-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .auth-mode-btn {
-      padding: 10px;
-      border-radius: 10px;
-      font-weight: 800;
-    }
-
-    .auth-mode-btn.active {
-      background: linear-gradient(135deg, #3b82f6, #6366f1);
-      border-color: #93c5fd;
-      color: #ffffff;
     }
 
     .view-page {
@@ -645,14 +592,15 @@
     .rank-prize { font-size: 12.5px; color: #facc15; font-weight: 800; margin-top: 2px; }
 
     .rank-status {
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 800;
       color: #94a3b8;
-      padding: 4px 10px;
+      padding: 5px 10px;
       border-radius: 7px;
       background-color: rgba(30, 41, 59, 0.85);
       border: 1px solid var(--line);
       text-align: right;
+      line-height: 1.35;
     }
 
     .rank-status.won {
@@ -767,28 +715,25 @@
       border-radius: 999px;
     }
 
-    .admin-modal {
+    .pass-modal {
       position: fixed;
       inset: 0;
       z-index: 1500;
-      background: rgba(2, 6, 23, 0.85);
+      background: rgba(2, 6, 23, 0.88);
       backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 14px;
-      overflow-y: auto;
     }
 
-    .admin-modal.open {
+    .pass-modal.open {
       display: flex;
     }
 
-    .admin-dialog {
+    .pass-dialog {
       width: 100%;
-      max-width: 820px;
-      max-height: 90vh;
-      overflow-y: auto;
+      max-width: 420px;
       background: linear-gradient(160deg, rgba(22, 33, 62, 0.98), rgba(10, 16, 32, 0.99));
       border: 1px solid rgba(96, 165, 250, 0.45);
       border-radius: 16px;
@@ -796,11 +741,41 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
     }
 
+    .admin-fullscreen {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1700;
+      display: none;
+      flex-direction: column;
+      overflow-y: auto;
+      background: linear-gradient(145deg, #070d1b 0%, #0f172e 50%, #081222 100%);
+      padding: 18px 14px 48px;
+    }
+
+    .admin-fullscreen.open {
+      display: flex;
+    }
+
+    .admin-fs-inner {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
     .admin-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .admin-tab-btn {
+      padding: 11px 14px;
+      font-size: 13.5px;
     }
 
     .admin-tab-btn.active {
@@ -817,15 +792,62 @@
     }
 
     .admin-item {
-      background: rgba(11, 18, 36, 0.92);
+      background: rgba(11, 18, 36, 0.94);
       border: 1px solid var(--line);
-      border-radius: 11px;
-      padding: 12px;
+      border-radius: 12px;
+      padding: 13px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
+    }
+
+    .receipt-thumb {
+      width: 84px;
+      height: 84px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid rgba(147, 197, 253, 0.5);
+      cursor: pointer;
+      background: #050914;
+    }
+
+    .receipt-link-btn {
+      font-size: 11.5px;
+      padding: 5px 9px;
+      margin-top: 4px;
+    }
+
+    .approved-users-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(8, 13, 25, 0.92);
+    }
+
+    .approved-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    .approved-table th,
+    .approved-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid rgba(96, 165, 250, 0.16);
+      white-space: nowrap;
+    }
+
+    .approved-table th {
+      background: rgba(25, 38, 70, 0.95);
+      color: #93c5fd;
+      font-weight: 800;
+    }
+
+    .approved-table td {
+      color: #e2e8f0;
     }
 
     .wheel-stage {
@@ -833,44 +855,68 @@
       flex-direction: column;
       align-items: center;
       gap: 14px;
-      padding: 12px 0;
+      padding: 14px 0;
     }
 
     .wheel-pointer {
       width: 0;
       height: 0;
-      border-left: 12px solid transparent;
-      border-right: 12px solid transparent;
-      border-top: 20px solid #facc15;
-      margin-bottom: -6px;
-      z-index: 2;
+      border-left: 14px solid transparent;
+      border-right: 14px solid transparent;
+      border-top: 24px solid #facc15;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+      margin-bottom: -10px;
+      z-index: 3;
     }
 
-    .wheel-disc {
-      width: 180px;
-      height: 180px;
+    .wheel-spinner-wrap {
+      width: 260px;
+      height: 260px;
       border-radius: 50%;
-      background: conic-gradient(#2563eb, #16a34a, #eab308, #dc2626, #9333ea, #06b6d4, #2563eb);
-      border: 5px solid rgba(250, 204, 21, 0.75);
+      padding: 6px;
+      background: linear-gradient(135deg, #facc15, #3b82f6, #22c55e, #ec4899);
+      box-shadow: 0 0 32px rgba(59, 130, 246, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 2.8s cubic-bezier(0.17, 0.67, 0.16, 0.99);
-      box-shadow: 0 0 24px rgba(59, 130, 246, 0.35);
     }
 
-    .wheel-hub {
-      width: 64px;
-      height: 64px;
+    @media (max-width: 420px) {
+      .wheel-spinner-wrap {
+        width: 224px;
+        height: 224px;
+      }
+    }
+
+    .wheel-svg {
+      width: 100%;
+      height: 100%;
       border-radius: 50%;
-      background: #0b1326;
-      border: 2px solid #93c5fd;
+      background: #091124;
+      transition: transform 3.8s cubic-bezier(0.14, 0.78, 0.18, 1);
+      display: block;
+    }
+
+    .wheel-winners-box {
+      margin-top: 16px;
+      background: rgba(9, 16, 34, 0.95);
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .winner-detail-row {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      font-weight: 900;
-      color: #fde047;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: rgba(20, 31, 58, 0.88);
+      border: 1px solid rgba(96, 165, 250, 0.22);
+      margin-top: 8px;
+      font-size: 13px;
     }
 
     .danger-zone {
@@ -970,7 +1016,6 @@
     </section>
 
     <div id="appShell" style="display:none; flex-direction:column; gap:14px;">
-      <!-- Page 1: Cards & Official Channels -->
       <main id="page1" class="view-page active">
         <section class="card">
           <div class="card-top">
@@ -1005,7 +1050,6 @@
         </section>
       </main>
 
-      <!-- Page 2: Invest & 100-Slot Board -->
       <section id="page2" class="view-page">
         <div class="metrics-3">
           <div class="metric-box">
@@ -1081,7 +1125,6 @@
         </div>
       </section>
 
-      <!-- Page 3: Winners & Rewards (Shown only after wheel is run) -->
       <section id="page3" class="view-page">
         <div class="card">
           <div class="card-top">
@@ -1093,7 +1136,6 @@
         </div>
       </section>
 
-      <!-- Page 4: Referral -->
       <section id="page4" class="view-page">
         <div class="card">
           <div class="card-top">
@@ -1156,7 +1198,6 @@
         </div>
       </section>
 
-      <!-- Page 5: Detailed Rules + Good Luck Admin Trigger -->
       <section id="page5" class="view-page">
         <div class="card">
           <div class="card-top">
@@ -1190,7 +1231,7 @@
             <ul>
               <li><strong>Daily Verification Timing:</strong> Submitted payment requests aur receipts ki manual verification rozana <strong>4:30 PM</strong> ke baad hoti hai.</li>
               <li><strong>Prize Structure:</strong> Har round ke rewards is tarah mukarrar hain: <strong>1st Prize: Rs. 200</strong>, <strong>2nd Prize: Rs. 100</strong>, <strong>3rd Prize: Rs. 50</strong>, <strong>4th Prize: Rs. 30</strong>, aur <strong>5th Prize: Rs. 30</strong>.</li>
-              <li><strong>Winners Announcement:</strong> Round mukammal aur verify hone ke baad draw/wheel chalaya jata hai aur winners official <strong>Winners</strong> tab par show hotay hain.</li>
+              <li><strong>Winners Announcement:</strong> 100 approved users mukammal hone ke baad wheel chalaya jata hai aur winners official <strong>Winners</strong> tab aur wheel page par show hotay hain.</li>
             </ul>
           </div>
 
@@ -1221,9 +1262,8 @@
     </div>
   </div>
 
-  <!-- Admin Password Modal (3 wrong attempts = 60 min lock) -->
-  <div id="adminPassModal" class="admin-modal" aria-hidden="true">
-    <div class="admin-dialog" style="max-width:420px;">
+  <div id="adminPassModal" class="pass-modal" aria-hidden="true">
+    <div class="pass-dialog">
       <div class="card-top">
         <div class="card-title">Admin Verification</div>
         <button id="closeAdminPassBtn" type="button">Close</button>
@@ -1233,73 +1273,99 @@
           <label for="adminPassInput">Enter Admin Password</label>
           <input id="adminPassInput" type="password" placeholder="Enter password" required />
         </div>
-        <button id="adminPassSubmitBtn" class="btn-primary" type="submit">Unlock Admin Panel</button>
+        <button id="adminPassSubmitBtn" class="btn-primary" type="submit">Open Full-Screen Admin</button>
       </form>
       <div id="adminPassFeedback" class="feedback"></div>
     </div>
   </div>
 
-  <!-- Admin Panel Modal (Page 1: Approvals | Page 2: Wheel & Clear All Data) -->
-  <div id="adminPanelModal" class="admin-modal" aria-hidden="true">
-    <div class="admin-dialog">
-      <div class="card-top">
-        <div class="card-title">Admin Control Panel</div>
-        <button id="closeAdminPanelBtn" type="button">Exit Admin</button>
+  <div id="adminFullPage" class="admin-fullscreen" aria-hidden="true">
+    <div class="admin-fs-inner">
+      <div class="card">
+        <div class="card-top" style="margin-bottom:0; padding-bottom:0; border-bottom:none;">
+          <div>
+            <div class="card-title">Admin Control Center (Full Screen)</div>
+            <div id="adminApprovedProgressText" class="card-note">Approved Slots: 0 / 100</div>
+          </div>
+          <button id="closeAdminPanelBtn" type="button">Exit Full Screen</button>
+        </div>
       </div>
 
       <div class="admin-tabs">
-        <button id="adminTab1Btn" class="admin-tab-btn active" type="button">1. Approvals (Payments &amp; Referrals)</button>
+        <button id="adminTab1Btn" class="admin-tab-btn active" type="button">1. Approvals &amp; Approved Users</button>
         <button id="adminTab2Btn" class="admin-tab-btn" type="button">2. Wheel &amp; Reset Data</button>
       </div>
 
-      <!-- Admin Sub-Page 1: Approvals -->
-      <div id="adminSubPage1">
-        <div class="info-block">
-          <h3>Payment Requests (Approve / Reject)</h3>
+      <div id="adminSubPage1" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="card">
+          <h3>Payment Requests &amp; Screenshots (Approve / Reject)</h3>
           <div id="adminPaymentList" class="admin-list">
             <div class="muted-empty">Loading payment requests...</div>
           </div>
         </div>
 
-        <div class="info-block">
+        <div class="card">
           <h3>Referral Milestone Claims (Approve / Reject)</h3>
           <div id="adminReferralList" class="admin-list">
             <div class="muted-empty">Loading referral claims...</div>
           </div>
         </div>
+
+        <div class="card">
+          <div class="card-top">
+            <div class="card-title">Approved Users List (Prize Distribution Reference)</div>
+            <div id="adminApprovedCountBadge" class="card-note">0 Approved</div>
+          </div>
+          <div id="adminApprovedUsersContainer" class="approved-users-table-wrap">
+            <div class="muted-empty" style="padding:12px;">No approved users yet.</div>
+          </div>
+        </div>
+
         <div id="adminActionFeedback" class="feedback"></div>
       </div>
 
-      <!-- Admin Sub-Page 2: Wheel & Clear All Data -->
-      <div id="adminSubPage2" style="display:none;">
-        <div class="info-block">
-          <h3>Draw Wheel (Winners Shown Only After Running Wheel)</h3>
+      <div id="adminSubPage2" style="display:none; flex-direction:column; gap:14px;">
+        <div class="card">
+          <div class="card-top">
+            <div class="card-title">100-Number Draw Wheel</div>
+            <div id="wheelRequirementNote" class="card-note">Requires 100 approved users</div>
+          </div>
+
           <div class="wheel-stage">
             <div class="wheel-pointer"></div>
-            <div id="wheelDisc" class="wheel-disc">
-              <div id="wheelHubText" class="wheel-hub">SPIN</div>
+            <div class="wheel-spinner-wrap">
+              <svg id="wheelSvg" class="wheel-svg" viewBox="0 0 300 300" aria-label="100 Number Draw Wheel"></svg>
             </div>
-            <button id="spinWheelBtn" class="btn-primary" type="button">Run Wheel &amp; Pick Winners</button>
+            <button id="spinWheelBtn" class="btn-primary" type="button" disabled>Run Wheel (100 Approved Required)</button>
           </div>
           <div id="wheelRunStatus" class="feedback"></div>
-        </div>
 
-        <div class="danger-zone">
-          <h3 style="color:#f87171;">Clear All Data</h3>
-          <p class="muted-empty">Click Clear All Data and enter the reset password to wipe slots, requests, and referral claims.</p>
-          <button id="openClearAllBtn" class="btn-reject" type="button" style="max-width:220px;">Clear All Data</button>
-
-          <div id="clearAllPassBox" class="stacked-box" style="display:none; max-width:100%;">
-            <div class="field">
-              <label for="clearAllPassInput">Enter Clear All Data Password</label>
-              <input id="clearAllPassInput" type="password" placeholder="Enter clear password" />
-            </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button id="confirmClearAllBtn" class="btn-reject" type="button">Confirm &amp; Wipe All Data</button>
-              <button id="cancelClearAllBtn" type="button">Cancel</button>
+          <div class="wheel-winners-box">
+            <h3 style="font-size:15px; color:#facc15; margin-bottom:4px;">Winners List (Tartib War — 1st to 5th)</h3>
+            <div id="adminOrderedWinnersList">
+              <div class="muted-empty">Wheel has not been run yet. Winners will appear here in order after wheel runs.</div>
             </div>
           </div>
-          <div id="clearAllFeedback" class="feedback"></div>
+        </div>
+
+        <div class="card">
+          <div class="danger-zone" style="margin-top:0; padding-top:0; border-top:none;">
+            <h3 style="color:#f87171;">Clear All Data</h3>
+            <p class="muted-empty">Click Clear All Data and enter the reset password to wipe slots, requests, and referral claims.</p>
+            <button id="openClearAllBtn" class="btn-reject" type="button" style="max-width:220px;">Clear All Data</button>
+
+            <div id="clearAllPassBox" class="stacked-box" style="display:none; max-width:100%;">
+              <div class="field">
+                <label for="clearAllPassInput">Enter Clear All Data Password</label>
+                <input id="clearAllPassInput" type="password" placeholder="Enter clear password" />
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button id="confirmClearAllBtn" class="btn-reject" type="button">Confirm &amp; Wipe All Data</button>
+                <button id="cancelClearAllBtn" type="button">Cancel</button>
+              </div>
+            </div>
+            <div id="clearAllFeedback" class="feedback"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -1319,7 +1385,7 @@
     const SUPABASE_URL = "https://vwqjwnnrvqiccmsgshqq.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_nnXgzkltPTUEFTd7issSdQ_4_mldRZ1";
     const OFFICIAL_SITE_URL = "https://ahmadweb99.github.io/dropcheck";
-    const ADMIN_PASSWORD = "powerofmoney";
+    const ADMIN_PASSWORD = "AhmAd@18";
     const CLEAR_ALL_PASSWORD = "clearalldatadropcheck@2027";
     const LOCK_DURATION_MS = 60 * 60 * 1000;
     const TOKEN_PRICE = 10;
@@ -1337,6 +1403,7 @@
     let approvedSlots = [];
     let allRequests = [];
     let pendingRequests = [];
+    let localReceiptsMap = {};
     let allUsers = [];
     let myClaims = [];
     let allClaims = [];
@@ -1592,6 +1659,81 @@
       fAmount.value = qty * TOKEN_PRICE;
     });
 
+    function buildWheelSvg() {
+      const svg = document.getElementById("wheelSvg");
+      if (!svg) return;
+      const cx = 150;
+      const cy = 150;
+      const rOuter = 144;
+      const rText = 122;
+      const rInner = 34;
+      const palette = ["#1d4ed8", "#0f766e", "#b45309", "#7e22ce", "#be123c", "#0369a1"];
+      let parts = "";
+
+      for (let i = 0; i < TOTAL_SLOTS; i++) {
+        const num = i + 1;
+        const startDeg = i * 3.6 - 90;
+        const endDeg = (i + 1) * 3.6 - 90;
+        const startRad = (startDeg * Math.PI) / 180;
+        const endRad = (endDeg * Math.PI) / 180;
+
+        const x1 = cx + rOuter * Math.cos(startRad);
+        const y1 = cy + rOuter * Math.sin(startRad);
+        const x2 = cx + rOuter * Math.cos(endRad);
+        const y2 = cy + rOuter * Math.sin(endRad);
+        const fill = palette[i % palette.length];
+
+        parts +=
+          '<path d="M ' + cx + " " + cy + " L " + x1.toFixed(2) + " " + y1.toFixed(2) +
+          " A " + rOuter + " " + rOuter + " 0 0 1 " + x2.toFixed(2) + " " + y2.toFixed(2) +
+          ' Z" fill="' + fill + '" stroke="rgba(255,255,255,0.22)" stroke-width="0.7" />';
+
+        const midDeg = startDeg + 1.8;
+        const midRad = (midDeg * Math.PI) / 180;
+        const tx = cx + rText * Math.cos(midRad);
+        const ty = cy + rText * Math.sin(midRad);
+        const rotText = midDeg + 90;
+
+        parts +=
+          '<text x="' + tx.toFixed(2) + '" y="' + ty.toFixed(2) +
+          '" fill="#ffffff" font-size="6.4" font-weight="800" text-anchor="middle" dominant-baseline="middle" ' +
+          'transform="rotate(' + rotText.toFixed(2) + " " + tx.toFixed(2) + " " + ty.toFixed(2) + ')">' +
+          num + "</text>";
+      }
+
+      parts +=
+        '<circle cx="' + cx + '" cy="' + cy + '" r="' + rInner +
+        '" fill="#0b1326" stroke="#facc15" stroke-width="3" />' +
+        '<text x="' + cx + '" y="' + cy +
+        '" fill="#fde047" font-size="11" font-weight="900" text-anchor="middle" dominant-baseline="middle">1-100</text>';
+
+      svg.innerHTML = parts;
+    }
+
+    function updateWheelGateState() {
+      const approvedCount = new Set(approvedSlots.map(function (s) { return Number(s.slot_number); })).size;
+      const spinBtn = document.getElementById("spinWheelBtn");
+      const reqNote = document.getElementById("wheelRequirementNote");
+      const progText = document.getElementById("adminApprovedProgressText");
+
+      if (progText) {
+        progText.textContent = "Approved Slots: " + approvedCount + " / " + TOTAL_SLOTS;
+      }
+
+      const unlocked = approvedCount >= TOTAL_SLOTS;
+      if (spinBtn) {
+        spinBtn.disabled = !unlocked;
+        spinBtn.textContent = unlocked
+          ? "Run Wheel & Pick Winners (100/100 Ready)"
+          : ("Run Wheel (" + approvedCount + " / 100 Approved)");
+      }
+      if (reqNote) {
+        reqNote.textContent = unlocked
+          ? "100 approved users complete — Wheel unlocked!"
+          : ("Locked until 100 users are approved (" + approvedCount + "/100)");
+      }
+    }
+
     function renderBoard() {
       const board = document.getElementById("slotsBoard");
       const approvedSet = new Set(approvedSlots.map(function (s) { return Number(s.slot_number); }));
@@ -1607,27 +1749,48 @@
       const remainingCount = Math.max(0, TOTAL_SLOTS - approvedCount);
       document.getElementById("p2ApprovedCount").textContent = String(approvedCount);
       document.getElementById("p2RemainingCount").textContent = String(remainingCount);
+      updateWheelGateState();
     }
 
     function renderWinnersBoard() {
       const grid = document.getElementById("winnersGrid");
-      if (!grid) return;
+      const adminBox = document.getElementById("adminOrderedWinnersList");
 
-      grid.innerHTML = PRIZE_TIERS.map(function (tier, idx) {
-        const winner = wheelHasRun ? announcedWinners[idx] : null;
-        const statusText = winner
-          ? (winner.code + " • " + winner.name)
-          : "Pending (After Wheel)";
-        return (
-          '<div class="winner-rank-card">' +
-            "<div>" +
-              '<div class="rank-title">' + tier.rank + "</div>" +
-              '<div class="rank-prize">' + tier.prize + "</div>" +
-            "</div>" +
-            '<div class="rank-status ' + (winner ? "won" : "") + '">' + statusText + "</div>" +
-          "</div>"
-        );
-      }).join("");
+      if (grid) {
+        grid.innerHTML = PRIZE_TIERS.map(function (tier, idx) {
+          const winner = wheelHasRun ? announcedWinners[idx] : null;
+          const statusText = winner
+            ? (winner.code + " • " + winner.name + " • " + winner.wa)
+            : "Pending (After Wheel)";
+          return (
+            '<div class="winner-rank-card">' +
+              "<div>" +
+                '<div class="rank-title">' + tier.rank + "</div>" +
+                '<div class="rank-prize">' + tier.prize + "</div>" +
+              "</div>" +
+              '<div class="rank-status ' + (winner ? "won" : "") + '">' + statusText + "</div>" +
+            "</div>"
+          );
+        }).join("");
+      }
+
+      if (adminBox) {
+        if (!wheelHasRun || !announcedWinners.length) {
+          adminBox.innerHTML = '<div class="muted-empty">Wheel has not been run yet. Winners will appear here in order after wheel runs.</div>';
+        } else {
+          adminBox.innerHTML = announcedWinners.map(function (w, idx) {
+            return (
+              '<div class="winner-detail-row">' +
+                "<div>" +
+                  '<strong style="color:#facc15;">' + (idx + 1) + ". " + w.rank + "</strong> (" + w.prize + ")<br>" +
+                  "<strong>Name:</strong> " + w.name + " • <strong>Slot:</strong> " + w.code +
+                "</div>" +
+                '<div style="color:#4ade80; font-weight:800;">WhatsApp: ' + w.wa + "</div>" +
+              "</div>"
+            );
+          }).join("");
+        }
+      }
     }
 
     function renderMyCards(waFilter) {
@@ -1790,9 +1953,8 @@
       }
     }
 
-    /* Admin Gate: 3 wrong tries = 60 min lock */
     const adminPassModal = document.getElementById("adminPassModal");
-    const adminPanelModal = document.getElementById("adminPanelModal");
+    const adminFullPage = document.getElementById("adminFullPage");
     const adminPassForm = document.getElementById("adminPassForm");
     const adminPassInput = document.getElementById("adminPassInput");
     const adminPassFeedback = document.getElementById("adminPassFeedback");
@@ -1834,8 +1996,10 @@
         wrongAdminAttempts = 0;
         adminLockUntil = 0;
         adminPassModal.classList.remove("open");
-        adminPanelModal.classList.add("open");
+        adminFullPage.classList.add("open");
         renderAdminApprovals();
+        renderApprovedUsersTable();
+        updateWheelGateState();
       } else {
         wrongAdminAttempts += 1;
         if (wrongAdminAttempts >= 3) {
@@ -1851,7 +2015,7 @@
     });
 
     document.getElementById("closeAdminPanelBtn").addEventListener("click", function () {
-      adminPanelModal.classList.remove("open");
+      adminFullPage.classList.remove("open");
       document.getElementById("clearAllPassBox").style.display = "none";
       document.getElementById("clearAllPassInput").value = "";
       document.getElementById("clearAllFeedback").textContent = "";
@@ -1860,16 +2024,19 @@
     document.getElementById("adminTab1Btn").addEventListener("click", function () {
       document.getElementById("adminTab1Btn").classList.add("active");
       document.getElementById("adminTab2Btn").classList.remove("active");
-      document.getElementById("adminSubPage1").style.display = "block";
+      document.getElementById("adminSubPage1").style.display = "flex";
       document.getElementById("adminSubPage2").style.display = "none";
       renderAdminApprovals();
+      renderApprovedUsersTable();
     });
 
     document.getElementById("adminTab2Btn").addEventListener("click", function () {
       document.getElementById("adminTab2Btn").classList.add("active");
       document.getElementById("adminTab1Btn").classList.remove("active");
-      document.getElementById("adminSubPage2").style.display = "block";
+      document.getElementById("adminSubPage2").style.display = "flex";
       document.getElementById("adminSubPage1").style.display = "none";
+      updateWheelGateState();
+      renderWinnersBoard();
     });
 
     function getNextAvailableSlot() {
@@ -1914,7 +2081,9 @@
               slot_number: slotNum,
               token_code: code,
               full_name: target.full_name,
-              wa: target.wa
+              wa: target.wa,
+              trx_id: target.trx_id || "",
+              amount: TOKEN_PRICE
             });
           }
         }
@@ -1962,6 +2131,13 @@
       }
     }
 
+    function getRequestReceiptSrc(req) {
+      if (!req) return "";
+      if (req.receipt_data) return req.receipt_data;
+      if (req.id && localReceiptsMap[req.id]) return localReceiptsMap[req.id];
+      return "";
+    }
+
     function renderAdminApprovals() {
       const payList = document.getElementById("adminPaymentList");
       const refList = document.getElementById("adminReferralList");
@@ -1974,11 +2150,24 @@
         payList.innerHTML = '<div class="muted-empty">No pending payment requests right now.</div>';
       } else {
         payList.innerHTML = pendingPay.map(function (r) {
+          const imgSrc = getRequestReceiptSrc(r);
+          const receiptBlock = imgSrc
+            ? (
+              '<div style="display:flex; flex-direction:column; align-items:center;">' +
+                '<img class="receipt-thumb" src="' + imgSrc + '" alt="Payment Receipt" data-view-img="' + encodeURIComponent(imgSrc) + '" />' +
+                '<button class="receipt-link-btn" type="button" data-view-img="' + encodeURIComponent(imgSrc) + '">Full Image</button>' +
+              "</div>"
+            )
+            : '<div class="muted-empty">No image preview</div>';
+
           return (
             '<div class="admin-item">' +
-              '<div class="pass-detail-lines">' +
-                "<strong>" + (r.full_name || "-") + "</strong> (" + (r.wa || "-") + ")<br>" +
-                "Tokens: <strong>" + (r.qty || 1) + "</strong> • Amount: <strong>Rs. " + (r.amount || 0) + "</strong> • Trx: <strong>" + (r.trx_id || "-") + "</strong>" +
+              '<div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">' +
+                receiptBlock +
+                '<div class="pass-detail-lines">' +
+                  "<strong>" + (r.full_name || "-") + "</strong> • WhatsApp: <strong>" + (r.wa || "-") + "</strong><br>" +
+                  "Tokens: <strong>" + (r.qty || 1) + "</strong> • Amount: <strong>Rs. " + (r.amount || 0) + "</strong> • Trx: <strong>" + (r.trx_id || "-") + "</strong>" +
+                "</div>" +
               "</div>" +
               '<div style="display:flex; gap:8px;">' +
                 '<button class="btn-claim" type="button" data-pay-approve="' + r.id + '">Approve</button>' +
@@ -2000,7 +2189,7 @@
           return (
             '<div class="admin-item">' +
               '<div class="pass-detail-lines">' +
-                "<strong>" + (c.username || "-") + "</strong> (" + (c.wa || "-") + ")<br>" +
+                "<strong>" + (c.username || "-") + "</strong> • WhatsApp: <strong>" + (c.wa || "-") + "</strong><br>" +
                 "Milestone: <strong>" + (c.milestone || "-") + " Referrals</strong> • Approved Snapshot: <strong>" + (c.approved_count_snapshot || 0) + "</strong>" +
               "</div>" +
               '<div style="display:flex; gap:8px;">' +
@@ -2013,29 +2202,88 @@
       }
     }
 
-    /* Wheel Spin Logic (Winners only appear when wheel runs) */
+    function renderApprovedUsersTable() {
+      const container = document.getElementById("adminApprovedUsersContainer");
+      const badge = document.getElementById("adminApprovedCountBadge");
+      if (!container) return;
+
+      const sorted = approvedSlots.slice().sort(function (a, b) {
+        return Number(a.slot_number || 0) - Number(b.slot_number || 0);
+      });
+
+      if (badge) {
+        badge.textContent = sorted.length + " Approved";
+      }
+
+      if (!sorted.length) {
+        container.innerHTML = '<div class="muted-empty" style="padding:12px;">No approved users yet.</div>';
+        return;
+      }
+
+      let rowsHtml = "";
+      sorted.forEach(function (item, idx) {
+        const slotNum = Number(item.slot_number || 0);
+        const code = slotNum ? ("DC" + String(slotNum).padStart(3, "0")) : (item.token_code || "-");
+        rowsHtml +=
+          "<tr>" +
+            "<td>" + (idx + 1) + "</td>" +
+            '<td style="color:#4ade80; font-weight:800;">' + code + "</td>" +
+            "<td><strong>" + (item.full_name || "-") + "</strong></td>" +
+            "<td>" + (item.wa || "-") + "</td>" +
+            "<td>" + (item.trx_id || "-") + "</td>" +
+            "<td>Rs. " + (item.amount || TOKEN_PRICE) + "</td>" +
+          "</tr>";
+      });
+
+      container.innerHTML =
+        '<table class="approved-table">' +
+          "<thead>" +
+            "<tr>" +
+              "<th>#</th>" +
+              "<th>Slot</th>" +
+              "<th>Name</th>" +
+              "<th>WhatsApp</th>" +
+              "<th>Trx ID</th>" +
+              "<th>Amount</th>" +
+            "</tr>" +
+          "</thead>" +
+          "<tbody>" + rowsHtml + "</tbody>" +
+        "</table>";
+    }
+
     document.getElementById("spinWheelBtn").addEventListener("click", function () {
       const statusEl = document.getElementById("wheelRunStatus");
-      const discEl = document.getElementById("wheelDisc");
-      const hubEl = document.getElementById("wheelHubText");
+      const svgEl = document.getElementById("wheelSvg");
       const spinBtn = document.getElementById("spinWheelBtn");
 
-      if (!approvedSlots.length) {
-        statusEl.textContent = "No approved slots available to draw winners.";
+      const uniqueApproved = [];
+      const seenSlots = new Set();
+      approvedSlots.forEach(function (s) {
+        const num = Number(s.slot_number);
+        if (num >= 1 && num <= TOTAL_SLOTS && !seenSlots.has(num)) {
+          seenSlots.add(num);
+          uniqueApproved.push(s);
+        }
+      });
+
+      if (uniqueApproved.length < TOTAL_SLOTS) {
+        statusEl.textContent = "Wheel cannot run yet! Only " + uniqueApproved.length + " of 100 users are approved.";
         statusEl.className = "feedback fb-err";
+        updateWheelGateState();
         return;
       }
 
       spinBtn.disabled = true;
-      statusEl.textContent = "Wheel spinning...";
+      statusEl.textContent = "Wheel spinning across numbers 1 to 100...";
       statusEl.className = "feedback fb-wait";
 
-      wheelRotationDeg += 1440 + Math.floor(Math.random() * 360);
-      if (discEl) discEl.style.transform = "rotate(" + wheelRotationDeg + "deg)";
-      if (hubEl) hubEl.textContent = "...";
+      wheelRotationDeg += 1800 + Math.floor(Math.random() * 360);
+      if (svgEl) {
+        svgEl.style.transform = "rotate(" + wheelRotationDeg + "deg)";
+      }
 
       setTimeout(function () {
-        const pool = approvedSlots.slice();
+        const pool = uniqueApproved.slice();
         for (let i = pool.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
           const temp = pool[i];
@@ -2045,26 +2293,25 @@
 
         announcedWinners = PRIZE_TIERS.map(function (tier, idx) {
           const picked = pool[idx];
-          if (!picked) return null;
           const slotNum = Number(picked.slot_number || 0);
           const code = slotNum ? ("DC" + String(slotNum).padStart(3, "0")) : (picked.token_code || "SLOT");
           return {
             rank: tier.rank,
+            prize: tier.prize,
             code: code,
-            name: picked.full_name || "Winner"
+            name: picked.full_name || "Winner",
+            wa: picked.wa || "-"
           };
         });
 
         wheelHasRun = true;
         renderWinnersBoard();
-        if (hubEl) hubEl.textContent = "DONE";
         spinBtn.disabled = false;
-        statusEl.textContent = "Wheel completed! Winners are now visible on the Winners page.";
+        statusEl.textContent = "Wheel finished! 1st to 5th winners data is now shown below in order.";
         statusEl.className = "feedback fb-ok";
-      }, 2900);
+      }, 3900);
     });
 
-    /* Clear All Data with Password */
     document.getElementById("openClearAllBtn").addEventListener("click", function () {
       document.getElementById("clearAllPassBox").style.display = "flex";
       document.getElementById("clearAllPassInput").value = "";
@@ -2095,10 +2342,11 @@
         await Promise.all([
           sbFetch("dropcheck_slots?slot_number=gte.0", { method: "DELETE" }),
           sbFetch("dropcheck_requests?id=gt.0", { method: "DELETE" }),
-          sbFetch("dropcheck_referral_claims?id=neq.", { method: "DELETE" })
+          sbFetch("dropcheck_referral_claims?id=neq.__none__", { method: "DELETE" })
         ]);
         wheelHasRun = false;
         announcedWinners = [];
+        localReceiptsMap = {};
         passInput.value = "";
         document.getElementById("clearAllPassBox").style.display = "none";
         await syncAllData();
@@ -2142,12 +2390,27 @@
         handleReferralDecision(target.dataset.refApprove, "approve");
       } else if (target.dataset.refReject) {
         handleReferralDecision(target.dataset.refReject, "reject");
+      } else if (target.dataset.viewImg) {
+        const src = decodeURIComponent(target.dataset.viewImg);
+        const win = window.open("", "_blank", "noopener,noreferrer");
+        if (win) {
+          win.document.write('<title>Receipt Screenshot</title><body style="margin:0;background:#080d1a;display:flex;align-items:center;justify-content:center;min-height:100vh;"><img src="' + src + '" style="max-width:100%;max-height:100vh;border-radius:8px;" /></body>');
+        }
       }
     });
 
     checkStatusBtn.addEventListener("click", function () {
       renderMyCards(lookupWaInput.value.trim());
     });
+
+    function readFileAsDataUrl(file) {
+      return new Promise(function (resolve, reject) {
+        const reader = new FileReader();
+        reader.onload = function () { resolve(String(reader.result || "")); };
+        reader.onerror = function () { reject(new Error("Could not read receipt screenshot.")); };
+        reader.readAsDataURL(file);
+      });
+    }
 
     tokenForm.addEventListener("submit", async function (e) {
       e.preventDefault();
@@ -2156,6 +2419,7 @@
       const qty = Math.max(1, parseInt(fQty.value || "1", 10));
       const amount = qty * TOKEN_PRICE;
       const trxId = fTrx.value.trim();
+      const file = fReceipt.files && fReceipt.files[0];
 
       if (!fullName || !wa || !trxId) {
         formFeedback.textContent = "Please fill all required fields.";
@@ -2163,21 +2427,46 @@
         return;
       }
 
-      formFeedback.textContent = "Submitting request...";
+      formFeedback.textContent = "Submitting request & screenshot...";
       formFeedback.className = "feedback fb-wait";
 
       try {
-        await sbFetch("dropcheck_requests", {
-          method: "POST",
-          body: JSON.stringify([{
-            full_name: fullName,
-            wa: wa,
-            qty: qty,
-            amount: amount,
-            trx_id: trxId,
-            status: "pending"
-          }])
-        });
+        let receiptData = "";
+        if (file) {
+          receiptData = await readFileAsDataUrl(file);
+        }
+
+        const payload = {
+          full_name: fullName,
+          wa: wa,
+          qty: qty,
+          amount: amount,
+          trx_id: trxId,
+          status: "pending"
+        };
+        if (receiptData) {
+          payload.receipt_data = receiptData;
+        }
+
+        let createdRows = null;
+        try {
+          createdRows = await sbFetch("dropcheck_requests", {
+            method: "POST",
+            body: JSON.stringify([payload])
+          });
+        } catch (colErr) {
+          delete payload.receipt_data;
+          createdRows = await sbFetch("dropcheck_requests", {
+            method: "POST",
+            body: JSON.stringify([payload])
+          });
+        }
+
+        const createdId = Array.isArray(createdRows) && createdRows[0] && createdRows[0].id;
+        if (createdId && receiptData) {
+          localReceiptsMap[createdId] = receiptData;
+        }
+
         formFeedback.textContent = "Request submitted! Verification happens daily after 4:30 PM.";
         formFeedback.className = "feedback fb-ok";
         fTrx.value = "";
@@ -2202,8 +2491,13 @@
           approvedSlots = slotsRes.value;
         }
         if (reqRes.status === "fulfilled" && Array.isArray(reqRes.value)) {
-          allRequests = reqRes.value;
-          pendingRequests = reqRes.value.filter(function (r) {
+          allRequests = reqRes.value.map(function (r) {
+            if (!r.receipt_data && r.id && localReceiptsMap[r.id]) {
+              return Object.assign({}, r, { receipt_data: localReceiptsMap[r.id] });
+            }
+            return r;
+          });
+          pendingRequests = allRequests.filter(function (r) {
             return String(r.status || "pending").toLowerCase() === "pending";
           });
         }
@@ -2222,8 +2516,9 @@
       renderWinnersBoard();
       renderMyCards(lookupWaInput.value.trim() || (currentUser && currentUser.wa) || "");
       renderReferralSection();
-      if (adminPanelModal.classList.contains("open")) {
+      if (adminFullPage.classList.contains("open")) {
         renderAdminApprovals();
+        renderApprovedUsersTable();
       }
     }
 
@@ -2236,6 +2531,7 @@
       if (splash) splash.classList.add("hide");
     }, 1200);
 
+    buildWheelSvg();
     applyAuthState();
     renderBoard();
     renderWinnersBoard();
