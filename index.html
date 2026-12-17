@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DropCheck — Qura Andazi</title>
+  <title>DropCheck — Lucky Draw</title>
   <style>
     :root {
       --bg: #070d1b;
@@ -77,21 +77,6 @@
       left: 35%;
       background: #0d9488;
     }
-
-    .spark {
-      position: absolute;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #fde047;
-      opacity: 0.45;
-      animation: gentleFloat 3.5s ease-in-out infinite;
-    }
-
-    .s1 { top: 18%; left: 14%; }
-    .s2 { top: 28%; right: 18%; animation-delay: 0.8s; }
-    .s3 { bottom: 26%; left: 22%; animation-delay: 1.4s; }
-    .s4 { bottom: 18%; right: 14%; animation-delay: 2s; }
 
     #splashOverlay {
       position: fixed;
@@ -521,7 +506,6 @@
     .fb-wait { color: #fbbf24; }
     .fb-err { color: #f87171; }
 
-    /* Official Approved Entry Card Design */
     .approved-cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
@@ -542,6 +526,11 @@
       overflow: hidden;
     }
 
+    .official-entry-card.referral-card {
+      border-color: rgba(192, 132, 252, 0.78);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), inset 0 0 24px rgba(168, 85, 247, 0.18);
+    }
+
     .official-entry-card::before {
       content: "";
       position: absolute;
@@ -550,6 +539,10 @@
       right: 0;
       height: 4px;
       background: linear-gradient(90deg, #facc15, #22c55e, #38bdf8);
+    }
+
+    .official-entry-card.referral-card::before {
+      background: linear-gradient(90deg, #c084fc, #a855f7, #38bdf8);
     }
 
     .official-card-brand {
@@ -571,6 +564,12 @@
       border: 1px solid rgba(74, 222, 128, 0.45);
       padding: 3px 9px;
       border-radius: 999px;
+    }
+
+    .official-card-sub.referral-sub {
+      color: #e9d5ff;
+      background: rgba(168, 85, 247, 0.22);
+      border-color: rgba(192, 132, 252, 0.6);
     }
 
     .official-card-rows {
@@ -653,6 +652,19 @@
       background-color: var(--wait-bg);
       color: #fbbf24;
       border: 1px solid rgba(251, 191, 36, 0.45);
+    }
+
+    .badge-dup {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(239, 68, 68, 0.25);
+      color: #fca5a5;
+      border: 1px solid rgba(248, 113, 113, 0.7);
+      text-transform: uppercase;
     }
 
     .pass-detail-lines { font-size: 12.5px; color: #e2e8f0; line-height: 1.45; }
@@ -795,7 +807,7 @@
     .goodluck-box {
       margin-top: 18px;
       padding-top: 14px;
-      border-top: 1px dashed rgba(250, 204, 21, 0.45);
+      border-top: 1px dashed rgba(148, 163, 184, 0.25);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -804,19 +816,24 @@
     }
 
     .goodluck-btn {
-      background: transparent;
-      border: 1px solid rgba(250, 204, 21, 0.45);
-      color: #fde047;
+      background: none;
+      border: none;
+      color: #94a3b8;
       font-size: 13px;
-      font-weight: 800;
-      padding: 7px 14px;
-      border-radius: 999px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 4px;
+      box-shadow: none;
+    }
+
+    .goodluck-btn:hover {
+      color: #cbd5e1;
     }
 
     .pass-modal {
       position: fixed;
       inset: 0;
-      z-index: 1500;
+      z-index: 1900;
       background: rgba(2, 6, 23, 0.88);
       backdrop-filter: blur(8px);
       display: none;
@@ -837,6 +854,33 @@
       border-radius: 16px;
       padding: 18px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    }
+
+    .img-viewer-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 2500;
+      background: rgba(2, 6, 23, 0.94);
+      backdrop-filter: blur(6px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      gap: 12px;
+    }
+
+    .img-viewer-modal.open {
+      display: flex;
+    }
+
+    .img-viewer-modal img {
+      max-width: 96vw;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: #000000;
     }
 
     .admin-fullscreen {
@@ -899,6 +943,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+    }
+
+    .admin-item.dup-item {
+      border-color: rgba(248, 113, 113, 0.7);
+      background: rgba(69, 10, 10, 0.25);
     }
 
     .receipt-thumb {
@@ -979,13 +1028,6 @@
       justify-content: center;
     }
 
-    @media (max-width: 420px) {
-      .wheel-spinner-wrap {
-        width: 224px;
-        height: 224px;
-      }
-    }
-
     .wheel-svg {
       width: 100%;
       height: 100%;
@@ -1032,10 +1074,6 @@
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
     <div class="orb orb-3"></div>
-    <div class="spark s1"></div>
-    <div class="spark s2"></div>
-    <div class="spark s3"></div>
-    <div class="spark s4"></div>
   </div>
 
   <div id="splashOverlay" aria-hidden="true">
@@ -1051,10 +1089,10 @@
     <header class="card">
       <div class="topbar">
         <div>
-          <div class="qura-hero-pill">Qura Andazi</div>
+          <div class="qura-hero-pill">Lucky Draw</div>
           <div class="brand-name">DropCheck</div>
           <div id="headerMetaLine" class="brand-meta">
-            Prime Good / Ahmad Shop • JazzCash Till ID: <strong>985083299</strong> • Fixed Rs. 10 / 1 Token • Verification Daily After <strong>4:30 PM</strong>
+            Prime Good / Ahmad Shop • JazzCash Till ID: <strong>985083299</strong> • Fixed Rs. 10 / 1 Token • Verification takes <strong>3 to 6 hours</strong>
           </div>
         </div>
         <div class="topbar-right">
@@ -1118,7 +1156,7 @@
         <section class="card">
           <div class="card-top">
             <div class="card-title">My Token Card &amp; Status</div>
-            <div class="card-note">Approved card shows DropCheck • Paid Entry Token • Name • Token # • WhatsApp</div>
+            <div class="card-note">Check your paid or referral entry token status</div>
           </div>
 
           <div class="stacked-box">
@@ -1156,7 +1194,7 @@
             <div class="metric-hint">100 total slots per round (DC001 – DC100)</div>
           </div>
           <div class="metric-box">
-            <div class="metric-label">Invested / Approved</div>
+            <div class="metric-label">Approved Tokens</div>
             <div id="p2ApprovedCount" class="metric-val" style="color:#4ade80;">0</div>
             <div class="metric-hint">Confirmed slots</div>
           </div>
@@ -1170,7 +1208,7 @@
         <div class="card">
           <div class="card-top">
             <div class="card-title">Buy 1 Token &amp; Submit Payment</div>
-            <div class="card-note">Fixed Rs. 10 • 1 Token per entry • Verification Daily After 4:30 PM</div>
+            <div class="card-note">Fixed Rs. 10 • 1 Token per entry • Verification in 3 to 6 hours</div>
           </div>
 
           <div class="payment-box">
@@ -1198,7 +1236,7 @@
                 <input id="fAmount" type="number" value="10" readonly aria-readonly="true" />
               </div>
               <div class="field">
-                <label for="fTrx">JazzCash Transaction / Reference ID</label>
+                <label for="fTrx">JazzCash Transaction / Reference ID (Unique)</label>
                 <input id="fTrx" type="text" placeholder="e.g. TRX123456789" maxlength="50" required />
               </div>
               <div class="field">
@@ -1238,7 +1276,7 @@
         <div class="card">
           <div class="card-top">
             <div class="card-title">My Referral &amp; Rewards</div>
-            <div class="card-note">6 &amp; 12 Approved Referrals Milestone</div>
+            <div class="card-note">Earn a free Referral Paid Entry Token at 6 &amp; 12 approved referrals</div>
           </div>
 
           <div class="payment-box">
@@ -1277,25 +1315,24 @@
           <div class="milestone-grid">
             <div class="milestone-card">
               <div class="rank-title">Milestone 1: 6 Approved Referrals</div>
-              <div id="milestone6Desc" class="muted-empty">Complete 6 approved referrals to unlock claim.</div>
+              <div id="milestone6Desc" class="muted-empty">Complete 6 approved referrals to unlock your Referral Paid Entry Token.</div>
               <div>
-                <button id="claimTier6Btn" class="btn-claim" type="button" disabled>Congratulation — Claim 6-Referral Reward</button>
+                <button id="claimTier6Btn" class="btn-claim" type="button" disabled>Claim 6-Referral Token</button>
               </div>
             </div>
 
             <div class="milestone-card">
               <div class="rank-title">Milestone 2: 12 Approved Referrals</div>
-              <div id="milestone12Desc" class="muted-empty">Complete 12 approved referrals to unlock claim.</div>
+              <div id="milestone12Desc" class="muted-empty">Complete 12 approved referrals to unlock your second Referral Paid Entry Token.</div>
               <div>
-                <button id="claimTier12Btn" class="btn-claim" type="button" disabled>Congratulation — Claim 12-Referral Reward</button>
+                <button id="claimTier12Btn" class="btn-claim" type="button" disabled>Claim 12-Referral Token</button>
               </div>
             </div>
           </div>
 
-          <!-- Form shown when user clicks Claim / Congratulation for 6+ referrals -->
           <div id="referralClaimFormCard" class="claim-submit-card" style="display:none;">
             <div class="card-top">
-              <div id="claimFormTitle" class="card-title">6-Referral Reward Claim Form</div>
+              <div id="claimFormTitle" class="card-title">Referral Token Claim Form</div>
               <button id="closeClaimFormBtn" type="button">Close</button>
             </div>
             <form id="referralClaimForm">
@@ -1329,43 +1366,44 @@
           <div class="info-block">
             <h3>1. Account Creation, Unique Number &amp; Session Rules</h3>
             <ul>
-              <li><strong>One Number = One Account:</strong> Har WhatsApp number par sirf ek hi account ban sakta hai. Same number se dobara Sign Up karne par <strong>"Already account exist"</strong> show hoga (username same ho sakta hai, lekin number duplicate nahi hoga).</li>
-              <li><strong>Referral Link Auto-Fill:</strong> Kisi member ke referral link se open karne par uska referral code Sign Up form mein pehle se laga hua milta hai.</li>
-              <li><strong>Back / Reload / Re-Open Login Rule:</strong> Jaise hi aap browser ka <strong>Back</strong> button dabayein, page reload karein, ya dobara website open karein, session automatic clear ho jata hai aur aapko dobara apne <strong>Username</strong> aur <strong>WhatsApp Number</strong> se login karna hoga.</li>
+              <li><strong>One Number = One Account:</strong> Only one account can be registered per WhatsApp number. Attempting to sign up again with the same number will show an error message.</li>
+              <li><strong>Referral Link Auto-Fill:</strong> Opening the site via a member's referral link automatically fills in their referral code on the Sign Up form.</li>
+              <li><strong>Session Security Rule:</strong> Navigating back, reloading the page, or reopening the website clears the session automatically. You will need to log in again with your Username and WhatsApp Number.</li>
             </ul>
           </div>
 
           <div class="info-block">
             <h3>2. Fixed Rs. 10 / 1 Token, 100-Slot Round &amp; Payment Rules</h3>
             <ul>
-              <li><strong>Fixed Amount &amp; Single Token:</strong> Har entry mein Amount <strong>Rs. 10</strong> aur Tokens <strong>1</strong> mukarrar hain jinhein tabdeel nahi kiya ja sakta.</li>
-              <li><strong>100 Slots Per Round:</strong> Har round mein kul <strong>100 slots (DC001 se DC100 tak)</strong> hote hain. Admin approval ke baad user ko <strong>DropCheck — Paid Entry Token</strong> card milta hai jisme Name, Token Number aur WhatsApp Number show hota hai.</li>
-              <li><strong>Official JazzCash Till Payment:</strong> Payment sirf official <strong>JazzCash Till ID: 985083299</strong> (Merchant / Shop: <strong>Prime Good / Ahmad Shop</strong>) par bhejni hogi.</li>
+              <li><strong>Fixed Amount &amp; Single Token:</strong> Each entry is fixed at <strong>Rs. 10</strong> for <strong>1 Token</strong> and cannot be modified.</li>
+              <li><strong>Unique Transaction ID:</strong> Each JazzCash Transaction / Reference ID can only be submitted once. Duplicate IDs are blocked and flagged on the admin panel.</li>
+              <li><strong>100 Slots Per Round:</strong> Each round has <strong>100 slots (DC001 to DC100)</strong>. Once approved, users receive a <strong>Paid Entry Token</strong> card displaying their Name, Token Number, and WhatsApp Number.</li>
+              <li><strong>Official JazzCash Till Payment:</strong> Payments must be sent strictly to <strong>JazzCash Till ID: 985083299</strong> (Merchant / Shop: <strong>Prime Good / Ahmad Shop</strong>).</li>
             </ul>
           </div>
 
           <div class="info-block">
-            <h3>3. Daily Verification Timing &amp; Draw / Rewards Rules</h3>
+            <h3>3. Verification Timing &amp; Draw / Rewards Rules</h3>
             <ul>
-              <li><strong>Daily Verification Timing:</strong> Submitted payment requests aur receipts ki manual verification rozana <strong>4:30 PM</strong> ke baad hoti hai.</li>
-              <li><strong>Prize Structure:</strong> Har round ke rewards is tarah mukarrar hain: <strong>1st Prize: Rs. 200</strong>, <strong>2nd Prize: Rs. 100</strong>, <strong>3rd Prize: Rs. 50</strong>, <strong>4th Prize: Rs. 30</strong>, aur <strong>5th Prize: Rs. 30</strong>.</li>
-              <li><strong>Winners Announcement:</strong> 100 approved users mukammal hone ke baad 1–100 wheel chalaya jata hai aur winners tartib war (1st se 5th) unke name aur WhatsApp number ke sath show hotay hain.</li>
+              <li><strong>Verification Timing:</strong> Submitted payment requests and receipts are manually verified within <strong>3 to 6 hours</strong>.</li>
+              <li><strong>Prize Structure:</strong> Rewards for each round are: <strong>1st Prize: Rs. 200</strong>, <strong>2nd Prize: Rs. 100</strong>, <strong>3rd Prize: Rs. 50</strong>, <strong>4th Prize: Rs. 30</strong>, and <strong>5th Prize: Rs. 30</strong>.</li>
+              <li><strong>Winners Announcement:</strong> Once all 100 approved slots are filled, the 1–100 wheel draw is run and winners are listed in order from 1st to 5th with their Name and WhatsApp Number.</li>
             </ul>
           </div>
 
           <div class="info-block">
             <h3>4. Referral Milestones &amp; Claim Rules</h3>
             <ul>
-              <li><strong>6 &amp; 12 Approved Referrals:</strong> Referral milestones <strong>6 approved referrals</strong> aur <strong>12 approved referrals</strong> par unlock hote hain.</li>
-              <li><strong>Claim Form:</strong> Jab 6 approved referrals poore ho jayein aur aap claim/congratulation button par click karein, to apna Name aur WhatsApp Number darj kar ke claim submit karein.</li>
+              <li><strong>6 &amp; 12 Approved Referrals:</strong> Milestones unlock at <strong>6 approved referrals</strong> and <strong>12 approved referrals</strong>.</li>
+              <li><strong>Referral Paid Entry Token:</strong> When a milestone claim is approved by the admin, the user receives a free slot marked as <strong>Referral Paid Entry Token</strong>.</li>
             </ul>
           </div>
 
           <div class="info-block">
             <h3>5. Fair Play, Security &amp; Official Channels</h3>
             <ul>
-              <li><strong>Zero Tolerance For Fake Receipts:</strong> Kisi bhi qisam ki fake, edited, purani ya ghalat payment receipt ya transaction ID submit karne par request foran reject kar di jati hai.</li>
-              <li><strong>Official Updates Only:</strong> Naye rounds, schedules, verification updates aur winner announcements ke liye sirf official <strong>WhatsApp Channel</strong> aur <strong>YouTube Channel</strong> par bharosa karein.</li>
+              <li><strong>Zero Tolerance for Fake Receipts:</strong> Submitting fake, edited, reused, or invalid receipts or transaction IDs results in immediate rejection.</li>
+              <li><strong>Official Updates Only:</strong> Follow our official <strong>WhatsApp Channel</strong> and <strong>YouTube Channel</strong> for round schedules, announcements, and winner updates.</li>
             </ul>
           </div>
 
@@ -1376,6 +1414,11 @@
         </div>
       </section>
     </div>
+  </div>
+
+  <div id="imgViewerModal" class="img-viewer-modal" aria-hidden="true">
+    <img id="imgViewerSrc" src="" alt="Full Payment Receipt" />
+    <button id="closeImgViewerBtn" type="button" class="btn-primary">Close Image</button>
   </div>
 
   <div id="adminPassModal" class="pass-modal" aria-hidden="true">
@@ -1408,7 +1451,7 @@
       </div>
 
       <div class="admin-tabs">
-        <button id="adminTab1Btn" class="admin-tab-btn active" type="button">1. Approvals &amp; Approved Users</button>
+        <button id="adminTab1Btn" class="admin-tab-btn active" type="button">1. Approvals &amp; Lists</button>
         <button id="adminTab2Btn" class="admin-tab-btn" type="button">2. Wheel &amp; Reset Data</button>
       </div>
 
@@ -1429,7 +1472,17 @@
 
         <div class="card">
           <div class="card-top">
-            <div class="card-title">Approved Users List (Prize Distribution Reference)</div>
+            <div class="card-title">Referral Token Users (6 &amp; 12 Milestones)</div>
+            <div id="adminRefTokenCountBadge" class="card-note">0 Referral Tokens</div>
+          </div>
+          <div id="adminRefTokenUsersContainer" class="approved-users-table-wrap">
+            <div class="muted-empty" style="padding:12px;">No referral tokens issued yet.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <div class="card-title">All Approved Users List (Prize Distribution Reference)</div>
             <div id="adminApprovedCountBadge" class="card-note">0 Approved</div>
           </div>
           <div id="adminApprovedUsersContainer" class="approved-users-table-wrap">
@@ -1457,7 +1510,7 @@
           <div id="wheelRunStatus" class="feedback"></div>
 
           <div class="wheel-winners-box">
-            <h3 style="font-size:15px; color:#facc15; margin-bottom:4px;">Winners List (Tartib War — 1st to 5th)</h3>
+            <h3 style="font-size:15px; color:#facc15; margin-bottom:4px;">Winners List (Ordered — 1st to 5th)</h3>
             <div id="adminOrderedWinnersList">
               <div class="muted-empty">Wheel has not been run yet. Winners will appear here in order after wheel runs.</div>
             </div>
@@ -1558,6 +1611,10 @@
     const fReceipt = document.getElementById("fReceipt");
     const formFeedback = document.getElementById("formFeedback");
 
+    const imgViewerModal = document.getElementById("imgViewerModal");
+    const imgViewerSrc = document.getElementById("imgViewerSrc");
+    const closeImgViewerBtn = document.getElementById("closeImgViewerBtn");
+
     function escapeHtml(val) {
       return String(val == null ? "" : val)
         .replace(/&/g, "&amp;")
@@ -1569,6 +1626,15 @@
 
     function normalizeWa(raw) {
       return String(raw || "").replace(/[^0-9]/g, "").trim();
+    }
+
+    function normalizeTrx(raw) {
+      return String(raw || "").replace(/[^A-Za-z0-9]/g, "").toUpperCase().trim();
+    }
+
+    function isReferralSlot(slot) {
+      const trx = String((slot && slot.trx_id) || "").toUpperCase();
+      return trx.startsWith("REF-");
     }
 
     function applyRefFromUrl() {
@@ -1635,14 +1701,13 @@
         activeUserChip.textContent = currentUser.username;
         logoutUserBtn.style.display = "inline-block";
 
+        if (fName) fName.value = "";
+        if (fWa) fWa.value = "";
+        if (fTrx) fTrx.value = "";
+        if (fReceipt) fReceipt.value = "";
+
         if (!lookupWaInput.value.trim()) {
           lookupWaInput.value = currentUser.wa;
-        }
-        if (!fWa.value.trim()) {
-          fWa.value = currentUser.wa;
-        }
-        if (!fName.value.trim()) {
-          fName.value = currentUser.username;
         }
         enforceFixedTokenFields();
       } else {
@@ -1745,7 +1810,7 @@
         });
 
         if (duplicatePhone) {
-          signupFeedback.textContent = "Already account exist with this WhatsApp number.";
+          signupFeedback.textContent = "An account already exists with this WhatsApp number.";
           signupFeedback.className = "feedback fb-err";
           return;
         }
@@ -1985,13 +2050,18 @@
       userApproved.forEach(function (item) {
         const slotNum = Number(item.slot_number || 0);
         const tokenCode = slotNum ? ("DC" + String(slotNum).padStart(3, "0")) : (item.token_code || "APPROVED");
+        const isRef = isReferralSlot(item);
+        const cardClass = isRef ? "official-entry-card referral-card" : "official-entry-card";
+        const subClass = isRef ? "official-card-sub referral-sub" : "official-card-sub";
+        const subLabel = isRef ? "Referral Paid Entry Token" : "Paid Entry Token";
+
         cardsHtml +=
-          '<div class="official-entry-card">' +
+          '<div class="' + cardClass + '">' +
             '<div class="pass-head-row">' +
               '<div class="official-card-brand">DropCheck</div>' +
               '<span class="badge-approved">Approved</span>' +
             "</div>" +
-            '<div class="official-card-sub">Paid Entry Token</div>' +
+            '<div class="' + subClass + '">' + subLabel + "</div>" +
             '<div class="official-card-rows">' +
               '<div class="official-card-row">' +
                 '<span class="official-row-label">Name</span>' +
@@ -2065,39 +2135,39 @@
       if (linkEl) linkEl.value = link;
       if (countEl) countEl.textContent = String(count);
 
-      const claimed6 = myClaims.some(function (c) { return Number(c.milestone) === 6; });
-      const claimed12 = myClaims.some(function (c) { return Number(c.milestone) === 12; });
+      const claim6 = myClaims.find(function (c) { return Number(c.milestone) === 6; });
+      const claim12 = myClaims.find(function (c) { return Number(c.milestone) === 12; });
 
       if (tier6El) {
-        tier6El.textContent = claimed6 ? "Claimed" : (count >= 6 ? "Congratulation — Ready" : (count + " / 6"));
-        tier6El.style.color = count >= 6 || claimed6 ? "#4ade80" : "#facc15";
+        tier6El.textContent = claim6 ? (claim6.status === "approved" ? "Token Issued" : "Pending") : (count >= 6 ? "Ready to Claim" : (count + " / 6"));
+        tier6El.style.color = count >= 6 || claim6 ? "#4ade80" : "#facc15";
       }
 
       if (tier12El) {
-        tier12El.textContent = claimed12 ? "Claimed" : (count >= 12 ? "Congratulation — Ready" : (count + " / 12"));
-        tier12El.style.color = count >= 12 || claimed12 ? "#4ade80" : "#facc15";
+        tier12El.textContent = claim12 ? (claim12.status === "approved" ? "Token Issued" : "Pending") : (count >= 12 ? "Ready to Claim" : (count + " / 12"));
+        tier12El.style.color = count >= 12 || claim12 ? "#4ade80" : "#facc15";
       }
 
       if (desc6El) {
-        desc6El.textContent = claimed6
-          ? "Congratulation! Your 6-referral reward claim has been submitted."
-          : (count >= 6 ? "Congratulation! You reached 6 approved referrals. Click below to fill claim form." : ("Progress: " + count + " of 6 approved referrals."));
+        desc6El.textContent = claim6
+          ? (claim6.status === "approved" ? "Approved! Check your My Card page for your Referral Paid Entry Token." : "Your 6-referral claim is pending admin approval (3 to 6 hours).")
+          : (count >= 6 ? "Congratulations! You reached 6 approved referrals. Click below to claim your Referral Paid Entry Token." : ("Progress: " + count + " of 6 approved referrals."));
       }
 
       if (desc12El) {
-        desc12El.textContent = claimed12
-          ? "Congratulation! Your 12-referral reward claim has been submitted."
-          : (count >= 12 ? "Congratulation! You reached 12 approved referrals. Click below to fill claim form." : ("Progress: " + count + " of 12 approved referrals."));
+        desc12El.textContent = claim12
+          ? (claim12.status === "approved" ? "Approved! Check your My Card page for your second Referral Paid Entry Token." : "Your 12-referral claim is pending admin approval (3 to 6 hours).")
+          : (count >= 12 ? "Congratulations! You reached 12 approved referrals. Click below to claim your Referral Paid Entry Token." : ("Progress: " + count + " of 12 approved referrals."));
       }
 
       if (btn6) {
-        btn6.disabled = !(count >= 6 && !claimed6);
-        btn6.textContent = claimed6 ? "Claimed (6 Referrals)" : "Congratulation — Claim 6-Referral Reward";
+        btn6.disabled = !(count >= 6 && !claim6);
+        btn6.textContent = claim6 ? (claim6.status === "approved" ? "Approved (6 Referrals)" : "Claim Pending (6 Referrals)") : "Claim 6-Referral Token";
       }
 
       if (btn12) {
-        btn12.disabled = !(count >= 12 && !claimed12);
-        btn12.textContent = claimed12 ? "Claimed (12 Referrals)" : "Congratulation — Claim 12-Referral Reward";
+        btn12.disabled = !(count >= 12 && !claim12);
+        btn12.textContent = claim12 ? (claim12.status === "approved" ? "Approved (12 Referrals)" : "Claim Pending (12 Referrals)") : "Claim 12-Referral Token";
       }
     }
 
@@ -2111,9 +2181,9 @@
       const nameInput = document.getElementById("claimFullName");
       const waInput = document.getElementById("claimWaNumber");
 
-      if (title) title.textContent = "Congratulation! " + milestone + "-Referral Reward Claim Form";
-      if (nameInput && !nameInput.value.trim()) nameInput.value = currentUser.username || "";
-      if (waInput && !waInput.value.trim()) waInput.value = currentUser.wa || "";
+      if (title) title.textContent = "Claim " + milestone + "-Referral Token";
+      if (nameInput) nameInput.value = "";
+      if (waInput) waInput.value = "";
       if (card) card.style.display = "block";
     }
 
@@ -2140,7 +2210,7 @@
       }
 
       if (claimFb) {
-        claimFb.textContent = "Submitting " + milestone + "-referral reward claim...";
+        claimFb.textContent = "Submitting " + milestone + "-referral token claim...";
         claimFb.className = "feedback fb-wait";
       }
 
@@ -2162,7 +2232,7 @@
         document.getElementById("referralClaimFormCard").style.display = "none";
         await syncAllData();
         if (claimFb) {
-          claimFb.textContent = "Congratulation! Your claim has been submitted.";
+          claimFb.textContent = "Claim submitted! Verification will be completed within 3 to 6 hours.";
           claimFb.className = "feedback fb-ok";
         }
       } catch (err) {
@@ -2218,6 +2288,7 @@
         adminPassModal.classList.remove("open");
         adminFullPage.classList.add("open");
         renderAdminApprovals();
+        renderReferralTokenUsersTable();
         renderApprovedUsersTable();
         updateWheelGateState();
       } else {
@@ -2247,6 +2318,7 @@
       document.getElementById("adminSubPage1").style.display = "flex";
       document.getElementById("adminSubPage2").style.display = "none";
       renderAdminApprovals();
+      renderReferralTokenUsersTable();
       renderApprovedUsersTable();
     });
 
@@ -2295,14 +2367,6 @@
               amount: FIXED_TOKEN_AMOUNT
             }])
           });
-          approvedSlots.push({
-            slot_number: slotNum,
-            token_code: code,
-            full_name: target.full_name,
-            wa: target.wa,
-            trx_id: target.trx_id || "",
-            amount: FIXED_TOKEN_AMOUNT
-          });
         }
 
         await sbFetch("dropcheck_requests?id=eq." + encodeURIComponent(reqId), {
@@ -2325,19 +2389,43 @@
 
     async function handleReferralDecision(claimId, decision) {
       const fb = document.getElementById("adminActionFeedback");
+      const claim = allClaims.find(function (c) { return String(c.id) === String(claimId); });
+      if (!claim) return;
+
       if (fb) {
         fb.textContent = "Updating referral claim...";
         fb.className = "feedback fb-wait";
       }
 
       try {
+        if (decision === "approve") {
+          const slotNum = getNextAvailableSlot();
+          if (!slotNum) {
+            throw new Error("All 100 slots (DC001-DC100) are already filled.");
+          }
+          const code = "DC" + String(slotNum).padStart(3, "0");
+          await sbFetch("dropcheck_slots", {
+            method: "POST",
+            body: JSON.stringify([{
+              slot_number: slotNum,
+              token_code: code,
+              full_name: claim.username || "Referral Winner",
+              wa: claim.wa || "",
+              trx_id: "REF-" + (claim.milestone || 6) + "-" + String(Date.now()).slice(-4),
+              amount: 0
+            }])
+          });
+        }
+
         await sbFetch("dropcheck_referral_claims?id=eq." + encodeURIComponent(claimId), {
           method: "PATCH",
           body: JSON.stringify({ status: decision === "approve" ? "approved" : "rejected" })
         });
         await syncAllData();
         if (fb) {
-          fb.textContent = "Referral claim marked as " + (decision === "approve" ? "Approved" : "Rejected") + ".";
+          fb.textContent = decision === "approve"
+            ? "Referral claim approved! Referral Paid Entry Token has been issued."
+            : "Referral claim rejected.";
           fb.className = "feedback fb-ok";
         }
       } catch (err) {
@@ -2359,6 +2447,20 @@
       const payList = document.getElementById("adminPaymentList");
       const refList = document.getElementById("adminReferralList");
 
+      const trxCounts = {};
+      allRequests.forEach(function (r) {
+        const key = normalizeTrx(r.trx_id);
+        if (key) {
+          trxCounts[key] = (trxCounts[key] || 0) + 1;
+        }
+      });
+      approvedSlots.forEach(function (s) {
+        const key = normalizeTrx(s.trx_id);
+        if (key && !key.startsWith("REF")) {
+          trxCounts[key] = (trxCounts[key] || 0) + 1;
+        }
+      });
+
       const pendingPay = allRequests.filter(function (r) {
         return String(r.status || "pending").toLowerCase() === "pending";
       });
@@ -2369,6 +2471,10 @@
         payList.innerHTML = pendingPay.map(function (r) {
           const imgSrc = getRequestReceiptSrc(r);
           const safeSrc = escapeHtml(imgSrc);
+          const normTrx = normalizeTrx(r.trx_id);
+          const isDup = normTrx && trxCounts[normTrx] > 1;
+          const dupBadge = isDup ? '<span class="badge-dup">DUPLICATE ID</span>' : "";
+
           const receiptBlock = imgSrc
             ? (
               '<div style="display:flex; flex-direction:column; align-items:center;">' +
@@ -2379,12 +2485,12 @@
             : '<div class="muted-empty">No image preview</div>';
 
           return (
-            '<div class="admin-item">' +
+            '<div class="admin-item ' + (isDup ? "dup-item" : "") + '">' +
               '<div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">' +
                 receiptBlock +
                 '<div class="pass-detail-lines">' +
                   "<strong>" + escapeHtml(r.full_name || "-") + "</strong> • WhatsApp: <strong>" + escapeHtml(r.wa || "-") + "</strong><br>" +
-                  "Tokens: <strong>1</strong> • Amount: <strong>Rs. 10</strong> • Trx: <strong>" + escapeHtml(r.trx_id || "-") + "</strong>" +
+                  "Tokens: <strong>1</strong> • Amount: <strong>Rs. 10</strong> • Trx: <strong>" + escapeHtml(r.trx_id || "-") + "</strong>" + dupBadge +
                 "</div>" +
               "</div>" +
               '<div style="display:flex; gap:8px;">' +
@@ -2411,13 +2517,62 @@
                 "Milestone: <strong>" + escapeHtml(c.milestone || "-") + " Referrals</strong> • Approved Snapshot: <strong>" + escapeHtml(c.approved_count_snapshot || 0) + "</strong>" +
               "</div>" +
               '<div style="display:flex; gap:8px;">' +
-                '<button class="btn-claim" type="button" data-ref-approve="' + escapeHtml(c.id) + '">Approve</button>' +
+                '<button class="btn-claim" type="button" data-ref-approve="' + escapeHtml(c.id) + '">Approve &amp; Issue Token</button>' +
                 '<button class="btn-reject" type="button" data-ref-reject="' + escapeHtml(c.id) + '">Reject</button>' +
               "</div>" +
             "</div>"
           );
         }).join("");
       }
+    }
+
+    function renderReferralTokenUsersTable() {
+      const container = document.getElementById("adminRefTokenUsersContainer");
+      const badge = document.getElementById("adminRefTokenCountBadge");
+      if (!container) return;
+
+      const refUsers = approvedSlots.filter(isReferralSlot).sort(function (a, b) {
+        return Number(a.slot_number || 0) - Number(b.slot_number || 0);
+      });
+
+      if (badge) {
+        badge.textContent = refUsers.length + " Referral Token(s)";
+      }
+
+      if (!refUsers.length) {
+        container.innerHTML = '<div class="muted-empty" style="padding:12px;">No referral tokens issued yet.</div>';
+        return;
+      }
+
+      let rowsHtml = "";
+      refUsers.forEach(function (item, idx) {
+        const slotNum = Number(item.slot_number || 0);
+        const code = slotNum ? ("DC" + String(slotNum).padStart(3, "0")) : (item.token_code || "-");
+        rowsHtml +=
+          "<tr>" +
+            "<td>" + (idx + 1) + "</td>" +
+            '<td style="color:#c084fc; font-weight:800;">' + escapeHtml(code) + "</td>" +
+            "<td><strong>" + escapeHtml(item.full_name || "-") + "</strong></td>" +
+            "<td>" + escapeHtml(item.wa || "-") + "</td>" +
+            "<td>" + escapeHtml(item.trx_id || "REF") + "</td>" +
+            '<td style="color:#e9d5ff; font-weight:700;">Referral Paid Entry Token</td>' +
+          "</tr>";
+      });
+
+      container.innerHTML =
+        '<table class="approved-table">' +
+          "<thead>" +
+            "<tr>" +
+              "<th>#</th>" +
+              "<th>Slot</th>" +
+              "<th>Name</th>" +
+              "<th>WhatsApp</th>" +
+              "<th>Reference</th>" +
+              "<th>Type</th>" +
+            "</tr>" +
+          "</thead>" +
+          "<tbody>" + rowsHtml + "</tbody>" +
+        "</table>";
     }
 
     function renderApprovedUsersTable() {
@@ -2442,6 +2597,8 @@
       sorted.forEach(function (item, idx) {
         const slotNum = Number(item.slot_number || 0);
         const code = slotNum ? ("DC" + String(slotNum).padStart(3, "0")) : (item.token_code || "-");
+        const isRef = isReferralSlot(item);
+        const amountLabel = isRef ? "Free (Referral)" : "Rs. 10";
         rowsHtml +=
           "<tr>" +
             "<td>" + (idx + 1) + "</td>" +
@@ -2449,7 +2606,7 @@
             "<td><strong>" + escapeHtml(item.full_name || "-") + "</strong></td>" +
             "<td>" + escapeHtml(item.wa || "-") + "</td>" +
             "<td>" + escapeHtml(item.trx_id || "-") + "</td>" +
-            "<td>Rs. 10</td>" +
+            "<td>" + amountLabel + "</td>" +
           "</tr>";
       });
 
@@ -2525,7 +2682,7 @@
         wheelHasRun = true;
         renderWinnersBoard();
         spinBtn.disabled = false;
-        statusEl.textContent = "Wheel finished! 1st to 5th winners data is now shown below in order.";
+        statusEl.textContent = "Wheel finished! 1st to 5th winners are now displayed below in order.";
         statusEl.className = "feedback fb-ok";
       }, 3900);
     });
@@ -2576,6 +2733,18 @@
       }
     });
 
+    closeImgViewerBtn.addEventListener("click", function () {
+      imgViewerModal.classList.remove("open");
+      imgViewerSrc.src = "";
+    });
+
+    imgViewerModal.addEventListener("click", function (e) {
+      if (e.target === imgViewerModal) {
+        imgViewerModal.classList.remove("open");
+        imgViewerSrc.src = "";
+      }
+    });
+
     document.addEventListener("click", function (e) {
       const target = e.target;
       if (!target) return;
@@ -2610,11 +2779,9 @@
         handleReferralDecision(target.dataset.refReject, "reject");
       } else if (target.dataset.viewImg) {
         const src = decodeURIComponent(target.dataset.viewImg);
-        if (/^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(src)) {
-          const win = window.open("", "_blank", "noopener,noreferrer");
-          if (win) {
-            win.document.write('<title>Receipt Screenshot</title><body style="margin:0;background:#080d1a;display:flex;align-items:center;justify-content:center;min-height:100vh;"><img src="' + escapeHtml(src) + '" style="max-width:100%;max-height:100vh;border-radius:8px;" /></body>');
-          }
+        if (src) {
+          imgViewerSrc.src = src;
+          imgViewerModal.classList.add("open");
         }
       }
     });
@@ -2624,49 +2791,49 @@
     });
 
     function compressImageToDataUrl(file) {
-  return new Promise(function (resolve, reject) {
-    if (!file || !String(file.type || "").startsWith("image/")) {
-      reject(new Error("Please choose a valid image file."));
-      return;
-    }
-    const reader = new FileReader();
-    reader.onload = function (event) {
-      const img = new Image();
-      img.onload = function () {
-        const MAX_DIM = 1000;
-        let width = img.width;
-        let height = img.height;
-
-        if (width > height && width > MAX_DIM) {
-          height = Math.round(height * (MAX_DIM / width));
-          width = MAX_DIM;
-        } else if (height >= width && height > MAX_DIM) {
-          width = Math.round(width * (MAX_DIM / height));
-          height = MAX_DIM;
+      return new Promise(function (resolve, reject) {
+        if (!file || !String(file.type || "").startsWith("image/")) {
+          reject(new Error("Please choose a valid image file."));
+          return;
         }
+        const reader = new FileReader();
+        reader.onload = function (event) {
+          const img = new Image();
+          img.onload = function () {
+            const MAX_DIM = 1000;
+            let width = img.width;
+            let height = img.height;
 
-        const canvas = document.createElement("canvas");
-        canvas.width = width;
-        canvas.height = height;
-        const ctx = canvas.getContext("2d");
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, width, height);
-        ctx.drawImage(img, 0, 0, width, height);
+            if (width > height && width > MAX_DIM) {
+              height = Math.round(height * (MAX_DIM / width));
+              width = MAX_DIM;
+            } else if (height >= width && height > MAX_DIM) {
+              width = Math.round(width * (MAX_DIM / height));
+              height = MAX_DIM;
+            }
 
-        const compressed = canvas.toDataURL("image/jpeg", 0.7);
-        resolve(compressed);
-      };
-      img.onerror = function () {
-        reject(new Error("Invalid image format."));
-      };
-      img.src = event.target.result;
-    };
-    reader.onerror = function () {
-      reject(new Error("Could not read receipt screenshot."));
-    };
-    reader.readAsDataURL(file);
-  });
-}
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, width, height);
+            ctx.drawImage(img, 0, 0, width, height);
+
+            const compressed = canvas.toDataURL("image/jpeg", 0.78);
+            resolve(compressed);
+          };
+          img.onerror = function () {
+            reject(new Error("Invalid image format."));
+          };
+          img.src = event.target.result;
+        };
+        reader.onerror = function () {
+          reject(new Error("Could not read receipt screenshot."));
+        };
+        reader.readAsDataURL(file);
+      });
+    }
 
     tokenForm.addEventListener("submit", async function (e) {
       e.preventDefault();
@@ -2677,42 +2844,63 @@
       const qty = FIXED_TOKEN_QTY;
       const amount = FIXED_TOKEN_AMOUNT;
       const trxId = fTrx.value.trim();
+      const trxNorm = normalizeTrx(trxId);
       const file = fReceipt.files && fReceipt.files[0];
 
-      if (!fullName || !normalizeWa(wa) || !trxId) {
-        formFeedback.textContent = "Please fill all required fields.";
+      if (!fullName || !normalizeWa(wa) || !trxNorm || !file) {
+        formFeedback.textContent = "Please fill all required fields and attach a receipt screenshot.";
         formFeedback.className = "feedback fb-err";
         return;
       }
 
-      formFeedback.textContent = "Submitting request & screenshot...";
+      formFeedback.textContent = "Checking Transaction ID & uploading screenshot...";
       formFeedback.className = "feedback fb-wait";
 
       try {
-  const receiptData = file ? await compressImageToDataUrl(file) : "";
+        const [latestReqs, latestSlots] = await Promise.all([
+          sbFetch("dropcheck_requests?select=id,trx_id", { method: "GET" }),
+          sbFetch("dropcheck_slots?select=slot_number,trx_id", { method: "GET" })
+        ]);
 
-  const payload = {
-    full_name: fullName,
-    wa: wa,
-    qty: qty,
-    amount: amount,
-    trx_id: trxId,
-    status: "pending",
-    receipt_data: receiptData
-  };
+        const existsInReqs = Array.isArray(latestReqs) && latestReqs.some(function (r) {
+          return normalizeTrx(r.trx_id) === trxNorm;
+        });
+        const existsInSlots = Array.isArray(latestSlots) && latestSlots.some(function (s) {
+          return normalizeTrx(s.trx_id) === trxNorm;
+        });
 
-  const createdRows = await sbFetch("dropcheck_requests", {
-    method: "POST",
-    body: JSON.stringify([payload])
-  });
+        if (existsInReqs || existsInSlots) {
+          formFeedback.textContent = "This Transaction ID has already been submitted. Each Transaction ID can only be used once.";
+          formFeedback.className = "feedback fb-err";
+          return;
+        }
+
+        const receiptData = await compressImageToDataUrl(file);
+
+        const payload = {
+          full_name: fullName,
+          wa: wa,
+          qty: qty,
+          amount: amount,
+          trx_id: trxId,
+          status: "pending",
+          receipt_data: receiptData
+        };
+
+        const createdRows = await sbFetch("dropcheck_requests", {
+          method: "POST",
+          body: JSON.stringify([payload])
+        });
 
         const createdId = Array.isArray(createdRows) && createdRows[0] && createdRows[0].id;
         if (createdId && receiptData) {
           localReceiptsMap[createdId] = receiptData;
         }
 
-        formFeedback.textContent = "Request submitted (1 Token / Rs. 10)! Verification happens daily after 4:30 PM.";
+        formFeedback.textContent = "Request submitted (1 Token / Rs. 10)! Verification will be completed within 3 to 6 hours.";
         formFeedback.className = "feedback fb-ok";
+        fName.value = "";
+        fWa.value = "";
         fTrx.value = "";
         fReceipt.value = "";
         enforceFixedTokenFields();
@@ -2763,6 +2951,7 @@
       renderReferralSection();
       if (adminFullPage.classList.contains("open")) {
         renderAdminApprovals();
+        renderReferralTokenUsersTable();
         renderApprovedUsersTable();
       }
     }
